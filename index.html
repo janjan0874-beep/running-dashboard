@@ -32,6 +32,21 @@ body[data-tab=plan] .ranges,body[data-tab=diet] .ranges{display:none}
 main{max-width:1100px;margin:auto;padding:10px 14px 0}
 .pane{display:none}
 .pane.on{display:block}
+/* HYROX 分頁（2026-11-29）*/
+.chart.hxt{height:clamp(150px,calc((100svh - 440px)/2 + 24px),260px)}
+.chart.hxr{height:clamp(110px,calc((100svh - 440px)/2 - 24px),240px)}
+.hxwrap .panel{margin-top:8px}
+.hxwrap h3 small{display:inline}
+.hxflag{display:inline-block;background:#fff4ec;border:1px solid #fbd9c0;color:#8a4a1c;border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:600;margin-left:4px;white-space:nowrap}
+table.hxt2{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0}
+table.hxt2 th{color:var(--mut);font-weight:500;text-align:left;padding:3px 4px 3px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+table.hxt2 td{padding:5px 4px 5px 0;border-bottom:1px solid #f0f1f4;text-align:left;vertical-align:top;line-height:1.4}
+table.hxt2 tr:last-child td{border-bottom:0}
+table.hxt2 td:first-child{white-space:nowrap;font-weight:600}
+.hxph .hs{color:var(--mut);font-weight:400;font-size:12px;margin-left:4px}
+.hxph h4{margin:8px 0 2px;font-size:13px}
+.hxph p{margin:2px 0;font-size:13.5px;line-height:1.55}
+@media(min-width:900px){.hxwrap .trgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.hxwrap .trgrid .panel.wide{grid-column:span 2}.chart.hxt{height:300px}.chart.hxr{height:260px}}
 /* 卡片 */
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);overflow-wrap:anywhere}
@@ -225,7 +240,7 @@ details.fold[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px
 details.fold .body{padding-bottom:8px}
 footer{color:var(--mut);font-size:.75rem;text-align:center;padding:14px 16px 10px;line-height:1.6}
 /* 底部分頁列 */
-#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--tabh) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(6,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(16,24,40,.06)}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--tabh) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(7,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(16,24,40,.06)}
 #tabbar button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0}
 #tabbar button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #tabbar button.on{color:var(--blue);font-weight:700}
@@ -337,6 +352,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;padding:14px 16px 10p
   <button data-tab="train" role="tab"><svg viewBox="0 0 24 24" aria-label="啞鈴"><path d="M2.5 9.5v5M5.5 6.5v11M18.5 6.5v11M21.5 9.5v5M5.5 12h13"/></svg>訓練</button>
   <button data-tab="plan" role="tab"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M8.5 11h7M8.5 15h5"/></svg>課表</button>
   <button data-tab="diet" role="tab"><svg viewBox="0 0 24 24" aria-label="🍽️ 刀叉"><path d="M5 3v5a2.5 2.5 0 0 0 5 0V3M7.5 3v18M17.5 21V3c-2.2 1.3-3.5 4.2-3.5 8 0 .8.6 1.5 1.5 1.5h2"/></svg>飲食</button>
+  <button data-tab="hyrox" role="tab"><svg viewBox="0 0 24 24" aria-label="HYROX"><path d="M4 5v14M20 5v14M4 12h16M7 8v8M17 8v8"/></svg>HYROX</button>
 </nav>
 <main>
   <section class="pane" data-tab="overview">
@@ -377,6 +393,14 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;padding:14px 16px 10p
     <div class="wkchips" id="d_wkchips"></div>
     <div id="d_week"></div>
     <div class="dgen" id="d_gen"></div>
+  </section>
+
+  <section class="pane hxwrap" data-tab="hyrox">
+    <div class="trgrid">
+      <div class="panel wide"><h3><span>首爾 HYROX 準備時間軸<span class="hxflag">暫定</span></span><b id="hx_head" style="color:var(--fg)"></b></h3><div id="c_hx_tl" class="chart hxt"></div><p class="sub" id="hx_tl_sub"></p></div>
+      <div class="panel wide"><h3><span>週日 REVL 課（Strava Workout）</span><b id="hx_rv_head"></b></h3><div id="c_hx_rv" class="chart hxr"></div><p class="sub" id="hx_rv_sub"></p></div>
+    </div>
+    <div id="hx_body"></div>
   </section>
 
   <section class="pane" data-tab="train">
@@ -515,7 +539,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}c
 async function load(){
   const g=f=>fetch('data/'+f+'?v='+Date.now()).then(r=>r.json());
   const [m,a,w,s,p,t]=await Promise.all(['monthly.json','activities.json','weekly.json','summary.json','plan.json','workouts.json'].map(g));
-  D={m,a,w,s,p,t}; try{D.d=await g('diet.json');}catch(e){D.d=null;} $('updated').textContent=s.generated; $('through').textContent=s.data_through;
+  D={m,a,w,s,p,t}; try{D.d=await g('diet.json');}catch(e){D.d=null;} try{D.h=await g('hyrox.json');}catch(e){D.h=null;} $('updated').textContent=s.generated; $('through').textContent=s.data_through;
   $('thr').textContent=s.outlier_threshold+':00'; fixedRow(); plan(); render(); try{hmCard();}catch(e){console.error(e);}
 }
 // 期間定義：以「日曆月」計，含資料截止月；上一期為緊鄰的等長月份
@@ -623,6 +647,7 @@ function hmCard(){
 function render(){
   if(curTab==='train'){ if(D.t) trainRender(); return; }
   if(curTab==='diet'){ if(D.d) dietRender(); return; }
+  if(curTab==='hyrox'){ if(D.h) hxRender(); return; }
   const info=cards(), co={d:period(months).cur.sd,m:period(months).cur.sm}, thr=D.s.outlier_threshold*60;
   const nm=RN[months];
   const M=D.m.filter(r=>r.month>=co.m);
@@ -930,8 +955,52 @@ function dietRender(){
     <li>週日請回報體重、體脂、腰圍。</li></ul>`;
 }
 $('d_wkchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dShowWeek(b.dataset.wk,true);});
+// ===== HYROX 分頁（2026-11-29）：資料來自 data/hyrox.json（make_hyrox.py）。時間軸在上、週日 REVL 到課圖在中、說明文字在下；期間按鈕只影響 REVL 圖 =====
+function hxRender(){
+  const H=D.h, T=D.t, today=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
+  const md=d=>(+d.slice(5,7))+'/'+(+d.slice(8,10));
+  const ph=H.phases, cur=ph.find(p=>today>=p.start&&today<=p.end);
+  const days=Math.max(0,Math.round((isoMs(H.race.date)-isoMs(today))/dayMs));
+  $('hx_head').textContent=`距首爾暫定賽日 ${days} 天`;
+  const nm=['①','②','③','④','⑤','⑥'], cols=[C_BLUE,C_TEAL,'#7fb77e',C_ORG,C_OUT,'#9a8cc9'];
+  const yl=ph.map((p,i)=>nm[i]+' '+p.short);
+  const ev=H.markers;
+  const tr=[{type:'bar',orientation:'h',y:ph.map((p,i)=>i),x:ph.map(p=>isoMs(p.end)+dayMs-isoMs(p.start)),base:ph.map(p=>p.start),marker:{color:ph.map((p,i)=>cols[i])},width:.62,
+      customdata:ph.map(p=>md(p.start)+' 至 '+md(p.end)+'・'+p.weeks+' 週'),text:ph.map(p=>md(p.start)+' 至 '+md(p.end)),textposition:'none',
+      hovertemplate:'%{y}<br>%{customdata}<extra></extra>'},
+    {type:'scatter',mode:'markers',x:ev.map(e=>e.date),y:ev.map(e=>e.phase-1),marker:{symbol:'diamond',size:10,color:'#1f2937',line:{color:'#fff',width:1.5}},customdata:ev.map(e=>md(e.date)),text:ev.map(e=>e.label),
+      hovertemplate:'%{text}<br>%{customdata}<extra></extra>'}];
+  const lay={...L,showlegend:false,barmode:'overlay',xaxis:{type:'date',range:['2026-11-29','2027-11-30'],gridcolor:GRID,tickformat:'%-m月',dtick:'M2',tick0:'2026-12-01'},
+    yaxis:{tickvals:ph.map((p,i)=>i),ticktext:yl,autorange:'reversed',gridcolor:'rgba(0,0,0,0)',zeroline:false},
+    shapes:[{type:'line',xref:'x',yref:'paper',x0:today,x1:today,y0:0,y1:1,line:{color:'#e0702a',width:2,dash:'dot'}}]};
+  plot('c_hx_tl',tr,lay,{legend:false,hover:'closest',b:34,t:8,x:{range:['2026-11-29','2027-11-30'],tickformat:'%-m月',dtick:'M2',tick0:'2026-12-01',type:'date',gridcolor:GRID}});
+  $('hx_tl_sub').innerHTML=`${cur?`現在：${nm[cur.id-1]} ${cur.name}・`:''}◆ 2/21 10K 測試・3/21 2XU・6/19 10K 49:59・9/4 半模擬・10/2 全模擬・11/13 首爾（都是暫定或既有目標），橘虛線＝今天`;
+  // ---- REVL：每週日 Workout 時間（分鐘），跟著上方期間按鈕 ----
+  const win=trWindow(months), Wk=win.W.filter(w=>{const sd=new Date(isoMs(w.week)+6*dayMs).toISOString().slice(0,10);w.sun=sd;return sd<=T.through;});
+  const mins=Wk.map(w=>Math.round(T.rows.filter(r=>r.date===w.sun&&r.strength).reduce((s,r)=>s+r.elapsed_sec,0)/60));
+  const n=mins.filter(x=>x>0).length;
+  $('hx_rv_head').textContent=Wk.length?`有紀錄 ${n}／${Wk.length} 個週日`:'這個期間還沒有資料';
+  $('hx_rv_head').className=Wk.length&&n/Wk.length<.5?'low':'';
+  $('hx_rv_sub').textContent=`${RN[months]}・綠＝45 分鐘以上、橘＝不到 45 分鐘・沒有長條＝當天 Strava 沒有 Workout・資料截至 ${T.through}`;
+  plot('c_hx_rv',[{type:'bar',x:Wk.map(w=>w.sun),y:mins,marker:{color:mins.map(m=>m>=45?'#2f9e6e':C_ORG)},text:Wk.length<=14?mins.map(m=>m||''):null,textposition:'outside',textfont:{size:10},cliponaxis:false,
+      customdata:Wk.map(w=>md(w.sun)),hovertemplate:'%{customdata}（週日）<br>%{y} 分鐘<extra></extra>'}],
+    {...L,yaxis:{gridcolor:GRID,rangemode:'tozero'},xaxis:{type:'category',gridcolor:GRID}},{legend:false,hover:'x',t:14,x:{type:'category',tickmode:'array',tickvals:Wk.map(w=>w.sun).filter((x,i)=>Wk.length<=14||i%Math.ceil(Wk.length/6)===0),ticktext:Wk.map(w=>md(w.sun)).filter((x,i)=>Wk.length<=14||i%Math.ceil(Wk.length/6)===0)}});
+  // ---- 說明文字（在圖下面）----
+  const tb=(h,rows)=>`<table class="hxt2"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  const T0=H.target;
+  let html=`<div class="panel"><h3>分組與比賽：個人 ${H.division}<small>日期暫定</small></h3>
+    <p class="take" style="margin:4px 0">首爾 2027 日期還沒公布，先假設跟 2026 年一樣 11/13 起，比賽日暫定 ${md(H.race.date)}（六）。8 段 1 km 跑加 8 站，暫定總目標 ${T0.total}：跑 ${T0.run}（${T0.run_pace}）、站點 ${T0.stations}、轉換區 ${T0.roxzone}。</p>
+    ${tb(['站','Men Open 重量','REVL 照片有嗎','暫定目標'],H.stations.map(s=>[s.name+'<br><small style="font-weight:400;color:var(--mut)">'+s.dist+'</small>',s.load,s.revl,s.goal]))}</div>`;
+  html+='<h2 class="sec2" style="margin:14px 0 0">六個階段</h2>';
+  html+=ph.map((p,i)=>`<details class="fold hxph"${(cur?cur.id===p.id:i===0)?' open':''}><summary>${nm[i]} ${p.name}<span class="hs">${md(p.start)} 至 ${md(p.end)}・${p.weeks} 週</span></summary><div class="body">
+    <p><b>重點：</b>${p.focus}</p><p><b>跑量：</b>${p.km}</p>
+    <h4>每週結構（一到日）</h4>${tb(['','內容'],p.week.map(d=>[d.d,d.t]))}
+    <h4>REVL 這個階段要練</h4><ul class="plain">${p.revl.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
+  html+=`<details class="fold hxph"><summary>備註與暫定項目</summary><div class="body"><ul class="plain">${H.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`;
+  $('hx_body').innerHTML=html;
+}
 // ===== 分頁 =====
-const TABS=['overview','month','pace','train','plan','diet'];  // 每週分頁已於 2026-10-06 移除；#tab=week 會回到總覽
+const TABS=['overview','month','pace','train','plan','diet','hyrox'];  // 每週分頁已於 2026-10-06 移除；#tab=week 會回到總覽
 let curTab=null;
 // 網址有 #tab=… 但不是現有分頁（例如舊的 #tab=week、#tab=weekly）→ 回到總覽；沒有 #tab 才用上次記住的分頁
 function tabFromHash(){const m=/tab=([a-z]*)/.exec(location.hash);if(!m)return null;return TABS.includes(m[1])?m[1]:'overview';}

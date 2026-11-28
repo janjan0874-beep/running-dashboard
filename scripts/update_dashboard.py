@@ -225,13 +225,16 @@ def main():
     # 飲食：依課表逐日產生 data/diet.json（以日期為鍵；11/16 起跑步日依 activities.csv 實跑公里重算 carbs_shown／run_adjust，8:00 訊息請用 days[日期].text 的碳水＋蛋白質短訊）
     import make_diet
     json.dump(make_diet.build(), open(os.path.join(DATA, "diet.json"), "w"), ensure_ascii=False, separators=(",", ":"))
+    # HYROX 首爾（Men Open）長期準備計畫（2026-11-29）：只產生 data/hyrox.json，不碰課表與飲食
+    import make_hyrox
+    json.dump(make_hyrox.build(), open(os.path.join(DATA, "hyrox.json"), "w"), ensure_ascii=False, indent=1)
     # 網頁：index.html 由 index_template.html（含手機版 RWD 設計）原樣輸出，每日更新不會覆蓋成舊版
     tpl = os.path.join(HERE, "index_template.html")
     with open(tpl, encoding="utf-8") as f: html = f.read()
     with open(os.path.join(REPO, "index.html"), "w", encoding="utf-8") as f: f.write(html)
     # 備份腳本到 repo
     os.makedirs(os.path.join(REPO, "scripts"), exist_ok=True)
-    for f in ("update_dashboard.py", "make_plan.py", "make_diet.py", "adjust_week.py", "plan_adjust.json", "profile.json", "UPDATE.md", "index_template.html"):
+    for f in ("update_dashboard.py", "make_plan.py", "make_diet.py", "make_hyrox.py", "adjust_week.py", "plan_adjust.json", "profile.json", "UPDATE.md", "index_template.html"):
         src = os.path.join(HERE, f)
         if os.path.exists(src): open(os.path.join(REPO, "scripts", f), "w").write(open(src).read())
     print("workouts：", len(wrows), "筆，", wj["type_counts"], "，截至", wj["workout_through"])
