@@ -11,7 +11,7 @@
 - `/workspace/strava/workouts.csv`：非跑步活動（Workout／HIIT／Swim／Stair-Stepper…），欄位 `date,start_time,name,type,elapsed,moving,avg_hr,max_hr,calories,distance_km,url`（elapsed／moving 為 `h:mm:ss`；沒有心率的活動 avg_hr、max_hr 留空）。**去重以 `url` 為鍵**。
 - `/workspace/strava/profile.json`：全時間基準（`as_of` 當天為 150 次／510.9 km／232740 秒）、PR、比賽日、異常配速門檻（10:00/km）。`as_of` 之後 activities.csv 新增的跑步會自動累加進「全時間」卡片。**PR 如有刷新請手動改這裡。**
 - `/workspace/strava/make_plan.py`：訓練計畫內容（逐日、假設、比賽日策略）。
-- `/workspace/strava/make_diet.py`：飲食計畫（讀 `make_plan.build()` 的逐日訓練產生，課表一改飲食自動同步）→ `update_dashboard.py` 寫到 **`/workspace/strava/running-dashboard/data/diet.json`**（＝網站 live 的那份；8:00 每日訊息請讀這份）。`/workspace/strava/data/diet.json` 只有單獨執行 `python3 make_diet.py`（不帶參數）才會寫，不是正式來源（2026-10-11 已同步成同一份內容）。
+- `/workspace/strava/make_diet.py`：自 2026-11-29 起飲食已拿掉，不產生也不寫進訊息。此檔與既有 `diet.json` 僅作備份，不要刪；`update_dashboard.py` 不再執行 `make_diet.py`、不再寫或推送 `diet.json`。
 - `/workspace/strava/update_dashboard.py`：主程式。
 
 ## 每日例行步驟
@@ -24,7 +24,7 @@
    ```bash
    cd /workspace/strava && python3 update_dashboard.py --push
    ```
-   這會：重算 `monthly.csv` → 產生 `data/monthly.json、activities.json、weekly.json、summary.json、workouts.json、plan.json` 與 CSV 副本（含 `workouts.csv`）、`plan.md` → `git add -A` → commit（訊息含日期）→ `git push origin main`。沒有變更則略過 commit。
+   這會：重算 `monthly.csv` → 產生 `data/monthly.json、activities.json、weekly.json、summary.json、workouts.json、plan.json` 與 CSV 副本（含 `workouts.csv`）、`plan.md`、`hyrox.json` → `git add -A` → commit（訊息含日期）→ `git push origin main`。沒有變更則略過 commit。自 2026-11-29 起飲食已拿掉，不產生也不寫進訊息（不再寫 `diet.json`）。
 3. 約 1 分鐘後 GitHub Pages 自動重新部署；頁面右上角「資料更新日」會變成今天日期。
    若不想推送，省略 `--push`，再手動 `cd running-dashboard && git add -A && git commit -m ... && git push`。
 
@@ -35,7 +35,7 @@
 - 訓練計畫若要調整（例如受傷），直接修改 `make_plan.py` 的 `DAYS` 後重跑上面指令。
 
 ## 版面（分頁式）
-- 目前是 6 分頁 app 式版面（順序：總覽／月度／配速／訓練／課表／飲食；2026-10-06 新增飲食分頁，同日依使用者要求移除「每週」分頁（每週跑量圖＋4 週滾動平均），手機分頁列改 6 欄、字 12.5px；`weekly.json` 仍由 `update_dashboard.py` 產生但網頁不再載入；舊網址 `#tab=week`／`#tab=weekly` 或任何未知 `#tab=` 一律回到總覽（不沿用 localStorage 記住的分頁），localStorage 存的 `week` 也回總覽；備份 `index_template.pre_noweekly.html`、`test_tabs.pre_noweekly.py`、`test_barclick.pre_noweekly.py`、`UPDATE.pre_noweekly.md`；課表分頁含 10K 測試策略與半馬賽日策略兩個折疊區），來源 `index_template.html`（layout meta：tabs-v4）；支援 `#tab=plan`、`#tab=train` 網址與 localStorage 記住分頁／區間。測試：`/workspace/pwenv/bin/python test_tabs.py 390 700`（手機，截圖 `tab_*.png`）與 `... test_tabs.py 1280 900`（桌面，截圖 `dtab_*.png`）；測試會檢查訓練分頁的圖表 A、B 在第一屏、無 JS 錯誤、四個範圍按鈕下 KPI 都不同。`python3 verify_train.py` 直接由 CSV 獨立重算各範圍的訓練數字，可與網頁對照。舊版備份：`index_template.pre_train.html`（5 分頁）、`index_template.pre_tabs.html`。
+- 目前是 6 分頁 app 式版面（順序：總覽／月度／配速／訓練／課表／HYROX；2026-11-29 依使用者要求拿掉飲食分頁，手機分頁列改回 6 欄，舊網址 `#tab=diet` 或 localStorage 存的 `diet` 一律回到總覽；2026-10-06 曾新增飲食分頁，同日依使用者要求移除「每週」分頁（每週跑量圖＋4 週滾動平均），`weekly.json` 仍由 `update_dashboard.py` 產生但網頁不再載入；舊網址 `#tab=week`／`#tab=weekly` 或任何未知 `#tab=` 一律回到總覽（不沿用 localStorage 記住的分頁），localStorage 存的 `week` 也回總覽；備份 `index_template.pre_noweekly.html`、`test_tabs.pre_noweekly.py`、`test_barclick.pre_noweekly.py`、`UPDATE.pre_noweekly.md`；課表分頁含 10K 測試策略與半馬賽日策略兩個折疊區），來源 `index_template.html`（layout meta：tabs-v4）；支援 `#tab=plan`、`#tab=train`、`#tab=hyrox` 網址與 localStorage 記住分頁／區間。測試：`/workspace/pwenv/bin/python test_tabs.py 390 700`（手機，截圖 `tab_*.png`）與 `... test_tabs.py 1280 900`（桌面，截圖 `dtab_*.png`）；測試會檢查訓練分頁的圖表 A、B 在第一屏、無 JS 錯誤、四個範圍按鈕下 KPI 都不同。`python3 verify_train.py` 直接由 CSV 獨立重算各範圍的訓練數字，可與網頁對照。舊版備份：`index_template.pre_train.html`（5 分頁）、`index_template.pre_tabs.html`。
 
 - **總覽：每週跑量圖（2026-10-06）**：依使用者要求，總覽的「每月跑量」迷你圖已移除（月度分頁已有，月度分頁不變），每週跑量圖放在原位置：KPI 卡片正下方、第一屏內（高度沿用原迷你圖 `clamp(150px,100svh−490px,230px)`，桌面 300px），「距離半馬」倒數卡片在它下方。備份 `*.pre_nomini.*`。只有長條（不畫 4 週滾動平均），跟隨上方期間按鈕（2026-10-31 改，備份 *.pre_wkrange1031.*）：週數＝範圍起始月 1 日後第一個週一到本週，但最早不早於 2026-01-01 所在週（週一 2025-12-29），所以「至今」與「近12個月」都從 2025-12-29 起；副標題 `#wk_sub` 顯示範圍名稱與起始週；切換範圍會重畫（render() 呼叫 drawWeekly()）。此前曾固定從 2025-12-29 起顯示到本週（2026-10-31 改，原為最近 12 週；備份 *.pre_weekjan1031.*；更早的跑步只從此圖排除）、不受上方期間按鈕影響；資料只來自 `weekly.json`（Strava 實際跑步，週一起算）。`update_dashboard.py` 會把 weekly 延伸到更新日所在的週，所以週初還沒跑也有本週一列（0 km）。顏色：過去週 `#6aa7e0`（儀表板藍），本週深藍 `#1d5fa3`，長條上方用 9.5px 小字標該週公里數（2026-10-31 起為避免重疊：依寬度每 N 根（由本週往回數）才標，0 km 週不標，本週與最高週一律標；完整數值在讀數列；備份 *.pre_wklabel1031.*）（過去週灰字、本週深藍），虛線＋「目標 X」＝`plan.json` 的 `weekly_km`（即 make_plan.py 的 WEEK_TOTAL）；標題右側「本週 X／Y km」。點長條沿用修正後的標亮邏輯（以 x 值找索引）。程式：`drawWeekly()`（`#c_wk`、`#wk_now`）。測試：`test_tabs.py` 檢查切換四個範圍長條數遞增、至今從 2025-12-29 起（截圖 `overview_weekly_range_<範圍>_390x700.png`）、本週顏色不同、有目標線、KPI 與每週圖都在第一屏（分頁列上方）、總覽沒有 `#c_mini`，並存 `overview_weekly_390x700.png`（捲到圖表）、`overview_weekly_top_390x700.png`、`overview_weekly_full_390x700.png`；`test_barclick.py` 已含 `c_wk`。備份 `*.pre_ovweekly.*`。
 - **圖表提示改為圖上方讀數列（2026-10-03）**：Plotly 浮動提示框與 X 軸黑色氣泡已隱藏（CSS `.hoverlayer{display:none}` ＋ `hoverlabel` 透明），所有 `plot()` 圖與總覽迷你圖在圖正上方各有一行固定高度（18px）淡灰讀數列 `.tip`，點／滑到哪一點就顯示該點完整數值（沿用各 trace 的 `hovertemplate`，雙軸／堆疊圖併成一行），未選取顯示「點圖表查看數值」；點選後長條外其餘淡化。新增圖表只要用 `plot()`（或 `.chart` 容器＋`tipBind(id)`）並寫 `hovertemplate` 即可。測試：`/workspace/pwenv/bin/python test_tip.py 390 700`（截圖 `tip_*.png`）。舊版備份 `index_template.pre_tip.html`。
@@ -67,10 +67,8 @@
 - 實際跑步資料仍附加到 `activities.csv`；計畫要依實際狀況（受傷、疲勞）調整時，只改今天之後的日子。
 - 檢查：`python3 update_dashboard.py` → `/workspace/pwenv/bin/python test_tabs.py 390 700` → 確認再 `--push`。
 
-## 「飲食」分頁（第 7 分頁，刀叉圖示；2026-10-06 新增）
-- 來源：`make_diet.py` → `data/diet.json`（`update_dashboard.py` 每次執行都會重產，每日 8:00 例行流程不需額外步驟）。範圍 2026-10-06～2026-12-31。
-- **diet.json 格式**：`{"meta": {...}, "days": {"YYYY-MM-DD": {...}}}`。每日訊息直接引用 `days["YYYY-MM-DD"]["text"]`，**2026-11-15 起改為短訊**：日期、課表標籤、碳水 g、**蛋白質 g**，跑步日再加一行「沒跑要少吃碳水 X g」或「實跑 A／B km，碳水已少 X g」。不要再列各餐、不要寫 kcal／脂肪。其他欄位仍完整保留（餐點、kcal 仍由 `make_diet.py` 計算）：`tier`／`tier_label`、`training`、`targets`（carbs／protein／fat／kcal 為計畫值；另有 `carbs_shown`＝儀表板與訊息要用的碳水）、`run_adjust`、`meals[]`、`dinner`、`notes`、`sunday`。
-- **每日 8:00 例行與週日飲食動態調整的回覆**：只報告當天（週日調整則下週逐日）的碳水 g 與 **蛋白質 g**、課表標籤，以及跑步日的短註記；不要再列各餐菜單，不要寫 kcal／脂肪。
+## 「飲食」分頁（已於 2026-11-29 拿掉）
+- 自 2026-11-29 起飲食已拿掉，不產生也不寫進訊息。網頁已無飲食分頁（剩餘：總覽、月度、配速、訓練、課表、HYROX）；`update_dashboard.py` 不再執行 `make_diet.py`、不再寫或推送 `diet.json`。`make_diet.py` 與既有 `diet.json` 僅作備份，不要刪。舊網址 `#tab=diet` 回到總覽。以下為歷史說明，不再執行。
 - 使用者資料在 `profile.json` 的 `body`（176 cm、32 歲、男、71 kg、體脂 17.5%、目標 15%）；體重變了改這裡即可。
 - **熱量（2026-10-06 起）**：BMR＝Mifflin-St Jeor 10×71＋6.25×176−5×32＋5＝1655；消耗（TDEE）＝1655×1.3＋課表運動（活動係數 2026-10-06 由 1.2 改 1.3：Pixel Watch 5 9/7–10/4 每日總消耗週平均 2227／2542／2702／2561，4 週平均 2508 kcal；手錶會高估，只部分校正；係數與手錶資料存在 profile.json `body.activity_factor`、`body.watch_calibration`，make_diet.py 讀取；備份 `*.pre_af13.*`）（跑步 71 kcal/km×公里；肌力（MET 5.0−1）×71×小時，時間取課表 note 的「N 分鐘」，沒寫算 45 分鐘；Hyrox／HIIT 用 MET 8.0；休息 0）。目標＝TDEE−183；10/23、10/24、10/25 吃到維持（`MAINTENANCE`）。卡片顯示「消耗 X kcal（基礎代謝 1655 × 1.2 ＋ 運動 Y）」「目標 X kcal（−183）」與運動明細。
 - **活動係數改回 1.2（2026-10-06 13:14，第五版）**：使用者「熱量估太多了我會胖死」→ `profile.json` `body.activity_factor` 由 1.3 改回 1.2（`watch_calibration.decision` 已註記；手錶資料只作參考）。維持熱量 1655 × 1.2 ＝ 1986.0（比 1.3 少 165.5 kcal）；一般日 10/6–10/25 仍是 −183（相對 1.3 的維持熱量等於 −348.5）；10/23–10/25 與長跑前一天的目標是公式值（碳水＋蛋白質＋脂肪），不受係數影響，但缺口變小（10/10、10/17 盈餘 625.4 kcal），所以 10/26 起的統一缺口 D 自動由 237.3 升到 249.8 kcal。減少的熱量全部由晚餐剩餘吸收（早餐、午餐 700 kcal 固定）；很多日子碰到脂肪下限 42.6 g，碳水由晚餐減少（卡片 notes 註明）。10/26 起的休息日晚餐剩餘 389.4 kcal（碳水 174.8 g）。註腳的活動係數說明改為「由 1.3 改回 1.2」。備份 `profile.pre_af12back.json`、`make_diet.pre_af12back.py`、`UPDATE.pre_af12back.md`。
@@ -609,3 +607,23 @@
 - 11/19、11/20、11/21、11/22、11/23、11/24、11/25、11/26、11/27、11/28 早上沒有新跑步，也沒有新 Workout（11/16、11/17 計畫輕鬆跑 3 km 沒跑；11/18 計畫 3 km，實跑 2.10 km；11/19 計畫節奏跑 5 km 沒跑；11/20 計畫輕鬆跑 3 km 沒跑；11/21 計畫輕鬆跑 6 km 沒跑；11/22 REVL 未上 Strava；11/23、11/24、11/25 計畫輕鬆跑 3 km 沒跑；11/26 計畫間歇 4×600 m 4 km 沒跑；11/27 計畫輕鬆跑 3 km 沒跑）。11/21 Lunch Workout 已在檔內。
 - 週 11/16（目標 23 km，不補量週）最終已跑 2.10 km、Workout 1 次。本週 11/23（目標 21 km，不補量週）已跑 0 km、Workout 0 次；剩餘 5 km，合計 5 km，差 16 km。今天輕鬆跑 5 km（7:20/km、跑步機 8.2 km/h、0% 坡度）。
 - test_tabs 390 700 通過、無 JS 錯誤；已推送（02d118e），線上 generated 2026-11-28、data_through 2026-11-18。
+
+
+## 2026-11-29 8:00 例行
+- 新增 activities.csv：2026-11-28 Evening Run（戶外）6.05 km、37:22、6:10/km（頁面未顯示心率，482 kcal，29 ℃，https://www.strava.com/activities/21153020698）。新增 workouts.csv：2026-11-28 13:31 Afternoon Activity Workout 1:25:09（avg 99／max 151 bpm、235 kcal，https://www.strava.com/activities/21150169818）。11/22 REVL 仍未上 Strava；11/23、11/24、11/25、11/26 間歇、11/27 沒有活動。11/21 Lunch Workout 已在檔內。
+- 週 11/16（目標 23 km，不補量週）最終已跑 2.10 km、Workout 1 次。本週 11/23（目標 21 km，不補量週）最終已跑 6.05 km、Workout 1 次；今天 REVL 課程、不跑步，剩餘 0 km，合計 6.05 km，差 14.95 km。11/28 計畫輕鬆跑 5 km（使用者當日改要 8 km），實跑 6.05 km @6:10。
+- 課表「已跑 X km」與每週圖在 6.05 km 時，JS `toFixed(1)` 會顯示 6.0（浮點）。改 `index_template.html` 這些公里數改走既有的 `f1()`（四捨五入到一位），顯示 6.1 km。備份 `index_template.pre_f1plan1129.html`。
+- test_tabs 390 700 通過、無 JS 錯誤；已推送（cd0810b），線上 generated 2026-11-29、data_through 2026-11-28。
+
+## 2026-11-29 週日飲食動態調整
+- 本週（11/23–11/29）沒有體重／體脂／腰圍／疲勞回報（最後一次 11/08：71.0 kg、17.0%），體重規則無法套用，提醒使用者回報。
+- 週 11/23（目標 21 km，不補量週）：Strava Run 6.05 km＝28.8%（只有 11/28 6.05 km）；Workout 1 次（11/28 Afternoon Activity 1:25:09）。11/29 REVL 截至 8:00 尚未寫入 workouts.csv。連 4 週 <80%（74.6%、9.8%、9.1%、28.8%）。
+- 決策：缺口不動（DEFICIT 183、10/26 起 D＝230.7 自動算）；RUN_EARN_FROM 維持（沒跑每 km 碳水少 17.8 g）。下週 11/30–12/06 一三五恢復重訓（含核心收尾），週六 12/5 輕鬆長跑 10 km，蛋白質照表不減。
+- 12/31 計畫合計 16093.7 kcal（目標 16093）。但從 11/08 的 71.0 kg、17.0% 算，到 15%（去脂體重 58.93 kg 不變）要減脂 1.67 kg＝12863.5 kcal；11/09–12/31 計畫缺口 12227.1 kcal（11/09–11/29 4844.7＋11/30–12/31 7382.4），即使全照表也差 636.4 kcal。沒有新量測就不硬加缺口。
+- 備份：`make_diet.pre_sunday1129.py`、`UPDATE.pre_sunday1129.md`、`/tmp/diet.pre_sunday1129.json`。
+
+## 2026-11-29 拿掉飲食分頁（使用者：「飲食可以拿掉了」「我自己會抓蛋白質」「分頁拿掉」）
+- 自 2026-11-29 起飲食已拿掉，不產生也不寫進訊息。
+- 網頁：移除飲食分頁按鈕、內容與相關 JS／CSS；分頁列改 6 欄（總覽、月度、配速、訓練、課表、HYROX）。舊網址 `#tab=diet` 與 localStorage 記住的 diet 都回到總覽。
+- `update_dashboard.py` 不再執行 `make_diet.py`、不再寫或推送 `diet.json`。`test_tabs.py` 拿掉飲食分頁檢查，改檢查無飲食分頁且 `#tab=diet` 回總覽。
+- 備份：`*.pre_nodiet1129.*`（index_template、update_dashboard、test_tabs、UPDATE）。`make_diet.py` 與既有 `diet.json` 保留不刪。

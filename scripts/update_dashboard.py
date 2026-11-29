@@ -222,10 +222,8 @@ def main():
     json.dump(p, open(os.path.join(DATA, "plan.json"), "w"), ensure_ascii=False, indent=1)
     md = make_plan.to_md(p)
     open(os.path.join(HERE, "plan.md"), "w").write(md); open(os.path.join(REPO, "plan.md"), "w").write(md)
-    # 飲食：依課表逐日產生 data/diet.json（以日期為鍵；11/16 起跑步日依 activities.csv 實跑公里重算 carbs_shown／run_adjust，8:00 訊息請用 days[日期].text 的碳水＋蛋白質短訊）
-    import make_diet
-    json.dump(make_diet.build(), open(os.path.join(DATA, "diet.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-    # HYROX 首爾（Men Open）長期準備計畫（2026-11-29）：只產生 data/hyrox.json，不碰課表與飲食
+    # 自 2026-11-29 起飲食已拿掉，不產生也不寫進訊息。不再執行 make_diet.py、不再寫或推送 diet.json（檔案保留作備份）。
+    # HYROX 首爾（Men Open）長期準備計畫（2026-11-29）：只產生 data/hyrox.json，不碰課表
     import make_hyrox
     json.dump(make_hyrox.build(), open(os.path.join(DATA, "hyrox.json"), "w"), ensure_ascii=False, indent=1)
     # 網頁：index.html 由 index_template.html（含手機版 RWD 設計）原樣輸出，每日更新不會覆蓋成舊版

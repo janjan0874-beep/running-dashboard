@@ -28,7 +28,7 @@ header .note{margin:0;font-size:11.5px;text-align:right;line-height:1.3}
 .ranges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 0 8px}
 .ranges button{background:#fff;color:var(--fg);border:1px solid #d5dae1;border-radius:999px;height:34px;padding:0 2px;font-size:13.5px;cursor:pointer;white-space:nowrap;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:inherit}
 .ranges button.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
-body[data-tab=plan] .ranges,body[data-tab=diet] .ranges{display:none}
+body[data-tab=plan] .ranges{display:none}
 main{max-width:1100px;margin:auto;padding:10px 14px 0}
 .pane{display:none}
 .pane.on{display:block}
@@ -121,126 +121,13 @@ ul.plain li,ol.plain li{margin-bottom:6px;line-height:1.55;font-size:14px}
 .day.today{background:#fff3e6;border:1px solid #f2b98a}
 .day.race{background:#fdecea;border:1px solid #f1b5b0}
 .badge{display:inline-block;background:#e0702a;color:#fff;border-radius:999px;font-size:.7rem;padding:0 8px;margin-left:8px;font-weight:600;vertical-align:1px}
-/* 飲食 */
-.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;margin-top:10px}
-.dcard.today{background:#fffaf4;border-color:#f2b98a}
-.dcard .drow{display:flex;justify-content:space-between;align-items:baseline;gap:2px 10px;flex-wrap:wrap}
-.dcard .dd{font-size:15.5px;font-weight:700;color:var(--fg);white-space:nowrap}
-.dcard .dd em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px;margin-left:5px}
-.dcard .dd .badge{margin-left:6px}
-.dcard .dk{font-size:12px;color:var(--mut);white-space:nowrap}
-.dcard .dk b{font-size:16.5px;color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums;margin:0 2px 0 4px}
-.dcard .dk i{font-style:normal;color:#c9ced6;margin:0 6px}
-.dcard.today .dk b{color:#a8581f}
-.dcard .dk .dn i{margin:0 5px}.dcard .dk .dn b{font-size:14.5px;margin:0 0 0 3px}  /* 晚餐剩餘 kcal（取代午餐白飯 g；縮小以維持一行） */
-.dcard .dtr{font-size:13px;color:#4b5563;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex}
-.dcard .dtr .dtt{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.dcard .dtr .dek{flex:none;color:#1f7a4f;font-weight:600}.dcard .dtr .dek:not(:empty){margin-left:8px}  /* 打勾：收合時第二行右側顯示已吃 kcal */
-.ck{display:flex;gap:6px;align-items:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ck input{width:22px;height:22px;margin:-2px 0 0;flex:none;accent-color:#1f7a4f;cursor:pointer}
-.ck.ckl{margin-top:8px;font-size:13px;font-weight:600;align-items:center;padding:4px 0}
-.dprog{margin:6px 0 2px;background:#eef6f1;border:1px solid #cfe9dd;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.5;color:#1f5f43;font-weight:600}
-.dprog b{color:var(--fg)}.dprog i{font-style:normal;color:#9cc7b1;margin:0 5px}.dprog .ok{color:#1f7a4f}
-.dcard .lab{font-size:12.5px;color:#a8581f;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.dcard .tier{display:inline-block;background:#eef4fb;color:#2f6aa8;border-radius:999px;font-size:12px;padding:1px 9px;font-weight:600;white-space:nowrap}
-.dcard.today .tier{background:#fde6d3;color:#a8581f}
-.dcard .trn{font-size:13px;color:#4b5563;line-height:1.5;margin:6px 0 2px}
-.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 4px}
-.tgrid>div{background:#f3f6fa;border-radius:10px;padding:7px 4px;text-align:center}
-.dcard.today .tgrid>div{background:#fff;border:1px solid #f6dcc6}
-.tgrid b{display:block;font-size:16px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--fg)}
-.tgrid span{font-size:11px;color:var(--mut)}
-.energy{margin:8px 0 2px;background:#f6f7f9;border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.55}
-.dcard.today .energy{background:#fff}
-.energy .tg{font-weight:700;color:#a8581f}
-.energy .exp{font-size:11.5px;color:var(--mut)}
-.tnote{font-size:11.5px;color:var(--mut);margin:2px 0 4px;line-height:1.45}
-.meal{margin-top:12px}
-.meal h4{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.meal h4 small{font-weight:500;color:var(--mut);font-size:11.5px;white-space:nowrap}
-.dtab{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;table-layout:fixed}
-.dtab col.c1{width:37%}.dtab col.c2{width:15%}.dtab col.cn{width:16%}
-.dtab th{font-weight:500;color:var(--mut);font-size:11px;text-align:right;padding:2px 3px 4px}
-.dtab th:first-child,.dtab td:first-child{text-align:left}
-.dtab td{padding:7px 3px;border-top:1px solid #eef0f3;text-align:right;vertical-align:top;line-height:1.35}
-.dtab td:first-child{padding-left:0}.dtab td:last-child,.dtab th:last-child{padding-right:0}
-.dtab td em{display:block;font-style:normal;color:var(--mut);font-size:11.5px}
-.dtab tr.sub td{font-weight:700;border-top:1px solid #dfe3e8}
-.mtips{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#4b5563;line-height:1.5}
-.mtips li{margin-bottom:2px}
-.dnote{margin:6px 0 4px;padding:6px 8px;font-size:12.5px;line-height:1.5;color:#7c2d12;background:#fff7ed;border-radius:6px}
-.budget{margin-top:12px;background:#f1f8f5;border:1px solid #cfe9dd;border-radius:12px;padding:10px 12px}
-.budget h4{margin:0 0 2px;font-size:14px}
-.budget .tgrid>div{background:#fff;border:0}
-.budget .ex{font-size:13px;line-height:1.5;margin-top:6px}
-.dnote{margin-top:10px;background:#fff7e0;border:1px solid #f3dc9a;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5}
-.dmini{font-size:12.5px;color:#4b5563;line-height:1.55;margin-top:6px}
-.dmini b{color:var(--fg);font-weight:600}
-.dcard details{margin-top:8px}
-.dcard details summary{font-size:13px;color:var(--blue);cursor:pointer;padding:4px 0}
-/* 飲食分頁簡化版（2026-10-08 上線；使用者：「整個飲食太花俏」「顏色要統一」：只用儀表板藍 var(--blue)＋灰階）：每天一行（日期｜目標｜已吃），今天預設展開；展開＝摘要一行＋早餐／午餐／晚餐（／點心）打勾清單 */
-.dday{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:8px}
-.dday.today{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-.dday>summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.dday>summary::-webkit-details-marker{display:none}
-.dday .dd{font-size:15px;font-weight:700;color:var(--fg)}
-.dday .dd em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px;margin-left:5px}
-.dday .dtag{font-size:11.5px;font-weight:600;color:var(--blue);margin-left:6px}
-.dday .dk{font-size:12.5px;color:var(--mut)}
-.dday .dk b{font-size:15px;color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums;margin-left:3px}
-.dday .dk i{font-style:normal;color:#c9ced6;margin:0 6px}
-.dbody{padding:0 14px 8px;border-top:1px solid var(--line)}
-.dsum{padding:11px 0 2px;font-size:14px;color:var(--fg);font-variant-numeric:tabular-nums}
-.dsum i{font-style:normal;color:#c9ced6;margin:0 6px}
-.dgrp h4{margin:14px 0 0;font-size:13px;font-weight:600;color:var(--mut);display:flex;justify-content:space-between;align-items:baseline}
-.dgrp h4 .dmk{font-size:12px;font-weight:400;color:var(--mut)}   /* 2026-10-11 使用者「請在每一餐旁邊標上總熱量」：該餐總熱量（灰色小字，靠右） */
-.dli{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f2f5;font-size:14.5px;line-height:1.35;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.dgrp .dli:last-child{border-bottom:0}
-.dli input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blue);cursor:pointer}
-.dli .dnm{flex:1 1 auto;min-width:0;color:var(--fg)}
-.dli .dnm small{font-size:12.5px;color:var(--mut);margin-left:5px}
-.dli .dnm em{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:1px}
-.dli>b{flex:none;font-size:14px;font-variant-numeric:tabular-nums;color:var(--fg)}
-.dli input:checked+.dnm{color:var(--mut)}
-.dli .dopt{font-size:11px;font-weight:500;color:var(--mut);background:#f0f2f5;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}   /* 2026-10-12 選填項（小地瓜）：灰色「選填」標籤，預設不算進目標 */
-.dli.nx{cursor:default;color:var(--mut);font-size:13px;padding-left:32px}
-.dgen{margin-top:18px;padding:0 2px;font-size:13px;color:#4b5563;line-height:1.6}
-.dgen h4{margin:0 0 4px;font-size:13.5px;color:var(--fg)}
-.dgen ul{margin:0;padding-left:18px}
-/* 2026-11-15 簡化：每天只顯示碳水／蛋白質目標＋課表標籤＋跑步日短註記（不再展開打勾） */
-.dday{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:8px;padding:12px 14px}
-.dday.today{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
-.dday .drow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.dday .dd{font-size:15px;font-weight:700;color:var(--fg)}
-.dday .dd em{font-style:normal;font-weight:500;color:var(--mut);font-size:13px;margin-left:5px}
-.dday .dtag{font-size:11.5px;font-weight:600;color:var(--blue);margin-left:6px}
-.dday .dlab{font-size:12.5px;font-weight:600;color:var(--blue);text-align:right;line-height:1.35}
-.dday .dmac{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
-.dday .dmac b{font-size:1.2rem;color:var(--fg);font-weight:700;margin:0 2px 0 4px}
-.dday .dmac .dp,.dday .dmac .dp b{color:var(--fg);font-weight:700}
-.dday .dhint{margin:6px 0 0;font-size:12.5px;color:#4b5563;line-height:1.45}
-.dday .dafter{margin-top:6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
-.dday .dafter b{font-size:14.5px;color:var(--fg);font-weight:700;margin:0 2px 0 4px}
-.dday .dafter .dp,.dday .dafter .dp b{color:var(--fg);font-weight:700}
-.dday .dafter .alab{flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--fg);margin-right:4px}
-.dbf{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0 2px;padding:10px 14px}
-.dbf h4{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--fg)}
-.dbf .bfi{display:flex;flex-direction:column;align-items:stretch;gap:1px;padding:4px 0;font-size:13px;color:var(--fg)}
-.dbf .bfi .bn{flex:none;min-width:0;line-height:1.35}
-.dbf .bfi .bm{flex:none;align-self:flex-end;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
-.dbf .bfi .bm b{color:var(--fg);font-weight:700;margin:0 1px 0 3px}
-.dbf .bfi.rem{color:var(--mut);font-size:12.5px}
-.dweek h3{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin:14px 0 0;font-size:1rem}
-.dweek h3 span{font-size:.8rem;font-weight:500;color:var(--mut)}
-.dgoal{background:#eef6f1;border:1px solid #cfe9dd;color:#1f5f43;border-radius:12px;padding:8px 12px;font-size:13.5px;line-height:1.5;font-weight:600;margin-bottom:2px}
-.wgap{margin-top:6px;background:#eef6f1;border:1px solid #cfe9dd;color:#226b4a;border-radius:10px;padding:6px 10px;font-size:13.5px;font-weight:600}
 details.fold{margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:0 12px}
 details.fold summary{padding:10px 0;font-weight:700;font-size:.95rem;cursor:pointer}
 details.fold[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
 details.fold .body{padding-bottom:8px}
 footer{color:var(--mut);font-size:.75rem;text-align:center;padding:14px 16px 10px;line-height:1.6}
 /* 底部分頁列 */
-#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--tabh) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(7,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(16,24,40,.06)}
+#tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(var(--tabh) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:grid;grid-template-columns:repeat(6,1fr);background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(16,24,40,.06)}
 #tabbar button{border:0;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0}
 #tabbar button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #tabbar button.on{color:var(--blue);font-weight:700}
@@ -351,7 +238,6 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;padding:14px 16px 10p
   <button data-tab="pace" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3.5-3.5M10 3h4"/></svg>配速</button>
   <button data-tab="train" role="tab"><svg viewBox="0 0 24 24" aria-label="啞鈴"><path d="M2.5 9.5v5M5.5 6.5v11M18.5 6.5v11M21.5 9.5v5M5.5 12h13"/></svg>訓練</button>
   <button data-tab="plan" role="tab"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4v2h6V4M8.5 11h7M8.5 15h5"/></svg>課表</button>
-  <button data-tab="diet" role="tab"><svg viewBox="0 0 24 24" aria-label="🍽️ 刀叉"><path d="M5 3v5a2.5 2.5 0 0 0 5 0V3M7.5 3v18M17.5 21V3c-2.2 1.3-3.5 4.2-3.5 8 0 .8.6 1.5 1.5 1.5h2"/></svg>飲食</button>
   <button data-tab="hyrox" role="tab"><svg viewBox="0 0 24 24" aria-label="HYROX"><path d="M4 5v14M20 5v14M4 12h16M7 8v8M17 8v8"/></svg>HYROX</button>
 </nav>
 <main>
@@ -388,13 +274,6 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;padding:14px 16px 10p
     <details class="fold"><summary>📋 <span id="ck_title">每週檢查</span></summary><div class="body"><ul class="plain" id="ck_items"></ul>
       <p class="note"><b>長期目標：</b><span id="ck_goals"></span></p><p class="note"><b>安全規則：</b><span id="ck_rules"></span></p></div></details>
   </section>
-  <section class="pane" data-tab="diet">
-    <div class="dbf" id="d_bf" hidden></div>
-    <div class="wkchips" id="d_wkchips"></div>
-    <div id="d_week"></div>
-    <div class="dgen" id="d_gen"></div>
-  </section>
-
   <section class="pane hxwrap" data-tab="hyrox">
     <div class="trgrid">
       <div class="panel wide"><h3><span>首爾 HYROX 準備時間軸<span class="hxflag">暫定</span></span><b id="hx_head" style="color:var(--fg)"></b></h3><div id="c_hx_tl" class="chart hxt"></div><p class="sub" id="hx_tl_sub"></p></div>
@@ -539,7 +418,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}c
 async function load(){
   const g=f=>fetch('data/'+f+'?v='+Date.now()).then(r=>r.json());
   const [m,a,w,s,p,t]=await Promise.all(['monthly.json','activities.json','weekly.json','summary.json','plan.json','workouts.json'].map(g));
-  D={m,a,w,s,p,t}; try{D.d=await g('diet.json');}catch(e){D.d=null;} try{D.h=await g('hyrox.json');}catch(e){D.h=null;} $('updated').textContent=s.generated; $('through').textContent=s.data_through;
+  D={m,a,w,s,p,t}; try{D.h=await g('hyrox.json');}catch(e){D.h=null;} $('updated').textContent=s.generated; $('through').textContent=s.data_through;
   $('thr').textContent=s.outlier_threshold+':00'; fixedRow(); plan(); render(); try{hmCard();}catch(e){console.error(e);}
 }
 // 期間定義：以「日曆月」計，含資料截止月；上一期為緊鄰的等長月份
@@ -646,7 +525,6 @@ function hmCard(){
 }
 function render(){
   if(curTab==='train'){ if(D.t) trainRender(); return; }
-  if(curTab==='diet'){ if(D.d) dietRender(); return; }
   if(curTab==='hyrox'){ if(D.h) hxRender(); return; }
   const info=cards(), co={d:period(months).cur.sd,m:period(months).cur.sm}, thr=D.s.outlier_threshold*60;
   const nm=RN[months];
@@ -908,53 +786,6 @@ function trainRender(){
     last5.map(r=>`<tr><td>${r.date.slice(5).replace('-','/')}</td><td>${nmz(r.name)}</td><td>${dur(r.elapsed_sec)}</td><td>${nz(r.avg_hr)}</td><td>${nz(r.max_hr)}</td><td>${r.cal}</td></tr>`).join('');
   $('tr_tab_sub').textContent='不受上方期間影響；時間＝elapsed（時:分:秒）。';
 }
-// ===== 飲食分頁（data/diet.json，由 make_diet.py 依課表產生）=====
-// 2026-11-15（使用者：「飲食可以改成每天要吃的蛋白質跟碳水就好了我很難一一追蹤各餐」「配合運動的狀態調整」「動態調整」）：
-// 每天只顯示碳水 g、蛋白質 g（粗體）、課表標籤，跑步日加一行短註記；只列今天與未來（過往隱藏）。
-// 11/16 起跑步日的顯示碳水由 make_diet.apply_run_status 依 Strava 實跑在每日 8:00 重算（targets.carbs_shown／run_adjust）；餐點資料仍在 diet.json，本頁不列出。
-let dWeek=null;
-function dDay(d,today){
-  const isT=d.date===today;
-  const c=(d.targets.carbs_shown!=null&&d.targets.carbs_shown!=='')?d.targets.carbs_shown:d.targets.carbs;
-  const p=d.targets.protein;
-  const note=(d.run_adjust&&d.run_adjust.note)||'';
-  const ab=d.after_breakfast;
-  const after=ab?`<div class="dafter"><span class="alab">早餐後還要吃</span><span>碳水<b data-k="after-carbs">${ab.carbs}</b> g</span><span class="dp"><b>蛋白質</b><b data-k="after-protein">${ab.protein}</b> g</span></div>`:'';
-  return `<div class="dday${isT?' today':''}" data-date="${d.date}"><div class="drow"><span class="dd">${+d.date.slice(5,7)}/${+d.date.slice(8,10)}<em>${d.weekday}</em>${isT?'<span class="dtag">今天</span>':''}</span><span class="dlab">${d.training||''}</span></div>
-    <div class="dmac"><span>碳水<b data-k="carbs">${c}</b> g</span><span class="dp"><b>蛋白質</b><b data-k="protein">${p}</b> g</span></div>
-    ${after}${note?`<p class="dhint">${note}</p>`:''}</div>`;
-}
-function dShowWeek(wk,fromUser){
-  const days=Object.values(D.d.days).filter(d=>d.week===wk&&d.date>=todayStr()).sort((a,b)=>a.date<b.date?-1:1); if(!days.length) return; dWeek=wk; const today=todayStr();
-  document.querySelectorAll('#d_wkchips button').forEach(b=>b.classList.toggle('on',b.dataset.wk===wk));
-  $('d_week').innerHTML=days.map(d=>dDay(d,today)).join('');
-  if(fromUser){const b=document.querySelector('#d_wkchips button.on'); b&&b.scrollIntoView({inline:'center',block:'nearest'});}
-}
-function dietRender(){
-  const X=D.d, today=todayStr(), all=Object.values(X.days).filter(d=>d.date>=today).sort((a,b)=>a.date<b.date?-1:1);
-  const td=X.days[today]||all.find(d=>d.date>today)||all[all.length-1];
-  const wks=[...new Set(all.map(d=>d.week))];
-  const fmt=wk=>{const a=new Date(isoMs(wk)),b=new Date(isoMs(wk)+6*dayMs);return `${a.getUTCMonth()+1}/${a.getUTCDate()}–${b.getUTCMonth()+1}/${b.getUTCDate()}`;};
-  if($('d_wkchips').dataset.n!==String(wks.length)){$('d_wkchips').innerHTML=wks.map(wk=>`<button data-wk="${wk}">${fmt(wk)}</button>`).join('');$('d_wkchips').dataset.n=wks.length;}
-  dShowWeek(dWeek&&wks.includes(dWeek)?dWeek:td.week);
-  const bf=X.meta.breakfast;
-  if(bf&&$('d_bf')){
-    const rows=(bf.items||[]).map(i=>{
-      if(i.key==='creatine') return `<div class="bfi rem"><span class="bn">肌酸 ${i.amount||'5 g'}（每天）</span></div>`;
-      return `<div class="bfi"><span class="bn">${i.label||i.name}</span><span class="bm">碳水 ${i.carbs} g　蛋白質 <b>${i.protein}</b> g</span></div>`;
-    }).join('');
-    $('d_bf').innerHTML=`<h4>固定早餐</h4>${rows}`;
-    $('d_bf').hidden=false;
-  }
-  const from=(X.meta.run_earn_from||'2026-11-16').slice(5).replace('-','/');
-  const pk=X.meta.run_earn_per_km||'17.8';
-  $('d_gen').innerHTML=`<h4>飲食大方向</h4><ul>
-    <li><b>蛋白質：每天至少 130.0 g</b>，當天目標見各日（粗體）。</li>
-    <li>碳水：照各日列出的克數吃；固定早餐已從「早餐後還要吃」扣除。</li>
-    <li>${from} 起跑步日沒跑或少跑，碳水按實跑公里減少（每少 1 km 少 ${pk} g）；尚未跑的日子會註明少多少。</li>
-    <li>週日請回報體重、體脂、腰圍。</li></ul>`;
-}
-$('d_wkchips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dShowWeek(b.dataset.wk,true);});
 // ===== HYROX 分頁（2026-11-29）：資料來自 data/hyrox.json（make_hyrox.py）。時間軸在上、週日 REVL 到課圖在中、說明文字在下；期間按鈕只影響 REVL 圖 =====
 function hxRender(){
   const H=D.h, T=D.t, today=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
@@ -1000,9 +831,9 @@ function hxRender(){
   $('hx_body').innerHTML=html;
 }
 // ===== 分頁 =====
-const TABS=['overview','month','pace','train','plan','diet','hyrox'];  // 每週分頁已於 2026-10-06 移除；#tab=week 會回到總覽
+const TABS=['overview','month','pace','train','plan','hyrox'];  // 每週分頁已於 2026-10-06 移除、飲食分頁已於 2026-11-29 移除；#tab=week／#tab=diet 會回到總覽
 let curTab=null;
-// 網址有 #tab=… 但不是現有分頁（例如舊的 #tab=week、#tab=weekly）→ 回到總覽；沒有 #tab 才用上次記住的分頁
+// 網址有 #tab=… 但不是現有分頁（例如舊的 #tab=week、#tab=weekly、#tab=diet）→ 回到總覽；沒有 #tab 才用上次記住的分頁
 function tabFromHash(){const m=/tab=([a-z]*)/.exec(location.hash);if(!m)return null;return TABS.includes(m[1])?m[1]:'overview';}
 function setTab(t,opts={}){
   if(!TABS.includes(t)) t='overview';
