@@ -489,17 +489,17 @@ function drawWeekly(){
   W=W.filter(r=>r.week<=cur&&r.week>=ws);
   $('wk_sub').textContent=`km・${RN[months]}（${md(ws)} 週起）`;   // 2026-10-31：改為從 2026-01-01 所在週（週一 2025-12-29）起顯示
   const tgt=(D.p&&D.p.weekly_km||{})[cur], now=W.find(r=>r.week===cur), thr=D.s.data_through;
-  $('wk_now').textContent=`本週 ${(now?now.km:0).toFixed(1)}`+(tgt!=null?`／${(+tgt).toFixed(1)} km`:' km');
+  $('wk_now').textContent=`本週 ${f1(now?now.km:0)}`+(tgt!=null?`／${f1(+tgt)} km`:' km');
   const x=W.map(r=>r.week), y=W.map(r=>r.km);
   const cd=W.map(r=>r.week===cur
-    ?`本週 ${md(r.week)}–${md(addD(r.week,6))}・${r.km.toFixed(1)} km`+(tgt!=null?`／目標 ${(+tgt).toFixed(1)} km`:'')+`・${r.runs} 次（資料截至 ${md(thr)}）`
-    :`${md(r.week)}–${md(addD(r.week,6))}・${r.km.toFixed(1)} km・${r.runs} 次`);
+    ?`本週 ${md(r.week)}–${md(addD(r.week,6))}・${f1(r.km)} km`+(tgt!=null?`／目標 ${f1(+tgt)} km`:'')+`・${r.runs} 次（資料截至 ${md(thr)}）`
+    :`${md(r.week)}–${md(addD(r.week,6))}・${f1(r.km)} km・${r.runs} 次`);
   const tk=catTicks(x,w=>w===cur?'本週':abbrW(w));
   const shapes=tgt!=null?[{type:'line',xref:'x',yref:'y',x0:x.length-1.45,x1:x.length-0.55,y0:+tgt,y1:+tgt,line:{color:C_WKNOW,width:2,dash:'dot'}}]:[];
   const annotations=tgt!=null?[{xref:'x',yref:'y',x:x.length-0.55,y:+tgt,xanchor:'right',yanchor:'bottom',text:`目標 ${(+tgt).toFixed(1)}`,showarrow:false,font:{size:9.5,color:C_WKNOW}}]:[];
   const slot=(el.offsetWidth-50)/Math.max(W.length,1), step=Math.max(1,Math.ceil(26/slot)), imax=y.indexOf(Math.max(...y)), n1=W.length-1;
   // 窄螢幕避免重疊：每 step 根（由本週往回數）才標；0 km 週不標；本週與最高週一律標；完整數值仍在讀數列
-  const lab=W.map((r,i)=>(i===n1||i===imax||(r.km>0&&(n1-i)%step===0&&Math.abs(i-imax)>=step))?r.km.toFixed(1):'');   // 每根長條上方標該週實際公里數（小字）；本週深藍，週初 0 km 時長條看不到，仍顯示 0.0
+  const lab=W.map((r,i)=>(i===n1||i===imax||(r.km>0&&(n1-i)%step===0&&Math.abs(i-imax)>=step))?f1(r.km):'');   // 每根長條上方標該週實際公里數（小字）；本週深藍，週初 0 km 時長條看不到，仍顯示 0.0
   const ymax=Math.max(...y,tgt||0)*1.12||10;
   tipReset('c_wk');
   Plotly.react('c_wk',[{type:'bar',x,y,marker:{color:W.map(r=>r.week===cur?C_WKNOW:C_WK)},text:lab,textposition:'outside',textangle:0,constraintext:'none',cliponaxis:false,textfont:{size:9.5,color:W.map(r=>r.week===cur?C_WKNOW:'#6b7280')},customdata:cd,hovertemplate:'%{customdata}<extra></extra>'}],
@@ -748,7 +748,7 @@ function showWeek(wk,fromUser){
     const ds=all.filter(d=>d.date===dt), km=ds.reduce((s,d)=>s+((d.kind==='run'||d.kind==='race')?+d.km:0),0);
     return `<div class="day${dt<today?' past':''}${dt===today?' today':''}${dt===calSel?' sel':''}" data-date="${dt}"><span class="dt">${lab}</span><span class="km">${km?km+' km':''}</span>${ds.map(calItem).join('')}</div>`;
   }).join('');
-  $('plan').innerHTML=`<div class="panel week"><h3>週起 ${wk.slice(5).replace('-','/')}<span>已跑 ${t.toFixed(1)} km</span></h3>
+  $('plan').innerHTML=`<div class="panel week"><h3>週起 ${wk.slice(5).replace('-','/')}<span>已跑 ${f1(t)} km</span></h3>
     <div class="wkcnt">重訓 <b>${nStr}</b> 次・跑步 <b>${nRun}</b> 次${nRevl?`・REVL <b>${nRevl}</b> 次`:''}</div>
     <div class="cal">${['一','二','三','四','五','六','日'].map(x=>`<div class="wh">${x}</div>`).join('')}${cells}</div>
     <div class="caldet">${calDetail(calSel,today,p)}</div></div>`;
