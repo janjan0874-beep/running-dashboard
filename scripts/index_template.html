@@ -805,7 +805,7 @@ function hxRender(){
     yaxis:{tickvals:ph.map((p,i)=>i),ticktext:yl,autorange:'reversed',gridcolor:'rgba(0,0,0,0)',zeroline:false},
     shapes:[{type:'line',xref:'x',yref:'paper',x0:today,x1:today,y0:0,y1:1,line:{color:'#e0702a',width:2,dash:'dot'}}]};
   plot('c_hx_tl',tr,lay,{legend:false,hover:'closest',b:34,t:8,x:{range:['2026-11-29','2027-11-30'],tickformat:'%-m月',dtick:'M2',tick0:'2026-12-01',type:'date',gridcolor:GRID}});
-  $('hx_tl_sub').innerHTML=`${cur?`現在：${nm[cur.id-1]} ${cur.name}・`:''}◆ 2/21 10K 測試・3/21 2XU・6/19 10K 49:59・9/4 半模擬・10/2 全模擬・11/13 首爾（都是暫定或既有目標），橘虛線＝今天`;
+  $('hx_tl_sub').innerHTML=`${cur?`現在：${nm[cur.id-1]} ${cur.name}・`:''}◆ 2/21 10K 測試・3/21 2XU・6/19 10K 49:59・9/4 全模擬①・10/16 全模擬②・11/13 首爾（暫定），橘虛線＝今天`;
   // ---- REVL：每週日 Workout 時間（分鐘），跟著上方期間按鈕 ----
   const win=trWindow(months), Wk=win.W.filter(w=>{const sd=new Date(isoMs(w.week)+6*dayMs).toISOString().slice(0,10);w.sun=sd;return sd<=T.through;});
   const mins=Wk.map(w=>Math.round(T.rows.filter(r=>r.date===w.sun&&r.strength).reduce((s,r)=>s+r.elapsed_sec,0)/60));
@@ -817,16 +817,31 @@ function hxRender(){
       customdata:Wk.map(w=>md(w.sun)),hovertemplate:'%{customdata}（週日）<br>%{y} 分鐘<extra></extra>'}],
     {...L,yaxis:{gridcolor:GRID,rangemode:'tozero'},xaxis:{type:'category',gridcolor:GRID}},{legend:false,hover:'x',t:14,x:{type:'category',tickmode:'array',tickvals:Wk.map(w=>w.sun).filter((x,i)=>Wk.length<=14||i%Math.ceil(Wk.length/6)===0),ticktext:Wk.map(w=>md(w.sun)).filter((x,i)=>Wk.length<=14||i%Math.ceil(Wk.length/6)===0)}});
   // ---- 說明文字（在圖下面）----
+  const tsec=x=>x.split(':').reduce((a,b)=>a*60+ +b,0), dd=(a,b)=>{const d=Math.abs(tsec(a)-tsec(b));return Math.floor(d/60)+':'+String(d%60).padStart(2,'0');};
   const tb=(h,rows)=>`<table class="hxt2"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
   const T0=H.target;
-  let html=`<div class="panel"><h3>分組與比賽：個人 ${H.division}<small>日期暫定</small></h3>
-    <p class="take" style="margin:4px 0">首爾 2027 日期還沒公布，先假設跟 2026 年一樣 11/13 起，比賽日暫定 ${md(H.race.date)}（六）。8 段 1 km 跑加 8 站，暫定總目標 ${T0.total}：跑 ${T0.run}（${T0.run_pace}）、站點 ${T0.stations}、轉換區 ${T0.roxzone}。</p>
-    ${tb(['站','Men Open 重量','REVL 照片有嗎','暫定目標'],H.stations.map(s=>[s.name+'<br><small style="font-weight:400;color:var(--mut)">'+s.dist+'</small>',s.load,s.revl,s.goal]))}</div>`;
+  const B=H.bench, C0=H.check;
+  let html=`<div class="panel"><h3>目標：第一次上場跑進 ${T0.total}<small>${H.division}・日期暫定</small></h3>
+    <p class="take" style="margin:4px 0">首爾 2027 日期還沒公布，先假設跟 2026 年一樣 11/13 起，比賽日暫定 ${md(H.race.date)}（六）。8 段 1 km 跑加 8 站。${B.source}：中位數 ${B.median}、前 25% ${B.p25}。</p>
+    ${tb(['項目','我的目標','中位數','差'],[
+      ['跑步 8 × 1 km（'+T0.run_pace+'）',T0.run,B.run,'慢 '+dd(T0.run,B.run)],
+      ['8 個站點',T0.stations,B.stations,'快 '+dd(B.stations,T0.stations)],
+      ['轉換區',T0.roxzone,B.roxzone,'快 '+dd(B.roxzone,T0.roxzone)],
+      ['合計',T0.total,B.median,'快 '+dd(B.median,T0.total)]])}
+    <p class="take" style="margin:4px 0">跑步守 ${T0.run_pace}，不因為 ${T0.total} 的目標加快（現在 10K 是 5:34/km，2/21 測 52:59，6/19 測 49:59）。所以時間要靠站點和轉換區省，這是偏緊的目標，兩次全模擬用來驗證。</p></div>
+    <div class="panel"><h3>8 個站點（Men Open）</h3>
+    ${tb(['站','Men Open 重量','REVL 照片有嗎','目標'],H.stations.map(s=>[s.name+'<br><small style="font-weight:400;color:var(--mut)">'+s.dist+'</small>',s.load,s.revl,s.goal]))}</div>
+    <div class="panel"><h3>每週 REVL 次數</h3>
+    ${tb(['期間','每週','哪天'],H.revl_week.map(r=>[r.when,r.n+' 次',r.days+'<br><small style="font-weight:400;color:var(--mut)">'+r.note+'</small>']))}</div>
+    <div class="panel"><h3>全模擬 2 次與達標規則</h3>
+    ${tb(['日期','模擬','達標'],H.sims.map(s=>[md(s.date)+'（六）',s.name,s.goal]))}
+    <ul class="plain" style="font-size:13px">${H.sims.map(s=>`<li>${s.note}</li>`).join('')}</ul>
+    <p class="warn" style="margin:6px 0"><b>沒跑進 ${T0.total} 怎麼辦：</b></p><ul class="plain">${H.fail_rule.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   html+='<h2 class="sec2" style="margin:14px 0 0">六個階段</h2>';
   html+=ph.map((p,i)=>`<details class="fold hxph"${(cur?cur.id===p.id:i===0)?' open':''}><summary>${nm[i]} ${p.name}<span class="hs">${md(p.start)} 至 ${md(p.end)}・${p.weeks} 週</span></summary><div class="body">
     <p><b>重點：</b>${p.focus}</p><p><b>跑量：</b>${p.km}</p>
     <h4>每週結構（一到日）</h4>${tb(['','內容'],p.week.map(d=>[d.d,d.t]))}
-    <h4>REVL 這個階段要練</h4><ul class="plain">${p.revl.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
+    <h4>REVL 週日這個階段要練</h4><ul class="plain">${p.revl.map(x=>`<li>${x}</li>`).join('')}</ul><h4>REVL 週二第二堂</h4><ul class="plain">${p.revl2.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
   html+=`<details class="fold hxph"><summary>備註與暫定項目</summary><div class="body"><ul class="plain">${H.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`;
   $('hx_body').innerHTML=html;
 }
