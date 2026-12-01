@@ -627,3 +627,9 @@
 - 網頁：移除飲食分頁按鈕、內容與相關 JS／CSS；分頁列改 6 欄（總覽、月度、配速、訓練、課表、HYROX）。舊網址 `#tab=diet` 與 localStorage 記住的 diet 都回到總覽。
 - `update_dashboard.py` 不再執行 `make_diet.py`、不再寫或推送 `diet.json`。`test_tabs.py` 拿掉飲食分頁檢查，改檢查無飲食分頁且 `#tab=diet` 回總覽。
 - 備份：`*.pre_nodiet1129.*`（index_template、update_dashboard、test_tabs、UPDATE）。`make_diet.py` 與既有 `diet.json` 保留不刪。
+
+
+## 2026-11-30 8:00 例行
+- 新增 activities.csv：2026-11-29 Afternoon Run（跑步機）3.01 km、20:19、6:44/km（平均心率 136，頁面未顯示最高心率與熱量，https://www.strava.com/activities/21162163517）。新增 workouts.csv：2026-11-29 14:37 Afternoon Activity Workout 1:01:19（avg 103／max 142 bpm、178 kcal，https://www.strava.com/activities/21162162987）。11/30 早上尚未有活動。
+- 週 11/23（目標 21 km，不補量週）最終已跑 9.06 km（11/28 6.05＋11/29 3.01）、Workout 2 次。本週 11/30（目標 18 km，10K 專項期）已跑 0 km、Workout 0 次；剩餘 3＋5＋10＝18 km，無動態補量。今天重訓（含核心收尾 10 分鐘）。
+- test_tabs 390 700 通過、無 JS 錯誤；已推送（917bbed），線上 generated 2026-11-30、data_through 2026-11-29、全時間 170 次／614.2 km。
