@@ -364,7 +364,7 @@ function drawWeekly(){
   const g=D.s.generated, gd=new Date(g+'T00:00:00Z'), cur=addD(g,-((gd.getUTCDay()+6)%7));   // 更新日所在週的週一
   let W=D.w.map(r=>({...r}));
   if(!W.some(r=>r.week===cur)&&W.length&&W[W.length-1].week<cur) W.push({week:cur,km:0,runs:0,partial:true});
-  const rs=months?firstMonOnOrAfter(period(months).cur.sm+'-01'):WK_START, ws=rs>WK_START?rs:WK_START;   // 跟隨上方期間按鈕（日曆月，範圍起始月 1 日後第一個週一）；最早不早於 2025-12-29（2026-01-01 所在週）
+  const rs=months?firstMonOnOrAfter(period(months).cur.sm+'-01'):WK_START; let ws=rs>WK_START?rs:WK_START; if(ws>cur) ws=cur;   // 跟隨上方期間按鈕（日曆月，範圍起始月 1 日後第一個週一）；最早不早於 2025-12-29；若該週一還在本週之後（月初、本週橫跨上月），改從本週起，避免近1個月沒有長條
   W=W.filter(r=>r.week<=cur&&r.week>=ws);
   $('wk_sub').textContent=`km・${RN[months]}（${md(ws)} 週起）`;   // 2026-10-31：改為從 2026-01-01 所在週（週一 2025-12-29）起顯示
   const tgt=(D.p&&D.p.weekly_km||{})[cur], now=W.find(r=>r.week===cur), thr=D.s.data_through;
@@ -702,7 +702,9 @@ function splitRound(parts,total){ // 以最大餘數法讓各分項（0.1 小時
 }
 function trWindow(n){
   const T=D.t, em=T.through.slice(0,7), sm=n?addM(em,-(n-1)):T.monthly[0].month;
-  const startWeek=n?firstMonOnOrAfter(sm+'-01'):T.weekly[0].week;
+  let startWeek=n?firstMonOnOrAfter(sm+'-01'):T.weekly[0].week;
+  const cur=monOf(T.through);
+  if(n && startWeek>cur) startWeek=cur;  // 月初本週橫跨上月時，改從本週起，避免近1個月沒有週資料（含週日 REVL）
   const W=T.weekly.filter(w=>w.week>=startWeek);
   return {sm,em,startWeek,W,done:W.filter(w=>w.complete)};
 }

@@ -644,3 +644,11 @@
 - 12/1、12/2 早上沒有新跑步，也沒有新 Workout（12/1 計畫輕鬆跑 3 km 沒跑）。11/30 Morning Activity Workout 已在檔內。
 - 週 11/23（目標 21 km，不補量週）最終已跑 9.06 km、Workout 2 次。本週 11/30（目標 18 km，10K 專項期）已跑 0 km、Workout 1 次；剩餘 5＋10＝15 km。昨天 3 km 沒跑，節奏跑與長跑不能補量，仍差 3 km。今天重訓（含核心收尾 10 分鐘）。
 - test_tabs 390 700 通過、無 JS 錯誤；已推送（8ad41ad），線上 generated 2026-12-02、data_through 2026-11-29、全時間 170 次／614.2 km。
+
+
+## 2026-12-03 8:00 例行
+- 新增 activities.csv：2026-12-02 Morning Run（戶外，Kangkar / Hougang）2.60 km、19:12、7:23/km（平均心率 135，185 kcal，https://www.strava.com/activities/21196629635）。這趟 07:34 開始，12/2 08:00 例行時尚未出現在 Strava。新增 workouts.csv：2026-12-02 20:09 Evening Activity Workout 0:51:37（avg 98／max 139 bpm、144 kcal，https://www.strava.com/activities/21201627084）。12/1 計畫輕鬆跑 3 km 沒跑；12/3 早上尚未有活動。
+- 週 11/23（目標 21 km，不補量週）最終已跑 9.06 km、Workout 2 次。本週 11/30（目標 18 km，10K 專項期）已跑 2.60 km、Workout 2 次；剩餘 5＋10＝15 km，合計 17.60 km，差 0.40 km。節奏跑與長跑不能補量。今天節奏跑 3 km、共 5 km（輕鬆 7:20/km、8.2 km/h；節奏段 5:25/km、11.1 km/h，0% 坡度）。
+- 月初邊界修正：資料截止進入 12 月後，「近1個月」起始月 1 日（週二）的「之後第一個週一」是 12/7，晚於本週一 11/30，每週跑量圖與訓練／HYROX 的週窗會沒有長條。`drawWeekly` 與 `trWindow` 改為若該週一還在本週之後，改從本週起。備份 `index_template.pre_wkmonth1203.html`。
+- test_tabs 390 700 通過、無 JS 錯誤。
+
