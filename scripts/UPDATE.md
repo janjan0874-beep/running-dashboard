@@ -639,3 +639,8 @@
 - 新增 workouts.csv：2026-11-30 08:35 Morning Activity Workout 0:56:27（avg 122／max 180 bpm、294 kcal，https://www.strava.com/activities/21172374714）。11/30 沒有新跑步；12/1 早上尚未有活動。
 - 週 11/23（目標 21 km，不補量週）最終已跑 9.06 km、Workout 2 次。本週 11/30（目標 18 km，10K 專項期）已跑 0 km、Workout 1 次；剩餘 3＋5＋10＝18 km，無動態補量。今天輕鬆跑 3 km（7:20/km、跑步機 8.2 km/h、0% 坡度）。
 - test_tabs 390 700 通過、無 JS 錯誤；已推送（61d95c5），線上 generated 2026-12-01、data_through 2026-11-29、全時間 170 次／614.2 km。
+
+## 2026-12-02 8:00 例行
+- 12/1、12/2 早上沒有新跑步，也沒有新 Workout（12/1 計畫輕鬆跑 3 km 沒跑）。11/30 Morning Activity Workout 已在檔內。
+- 週 11/23（目標 21 km，不補量週）最終已跑 9.06 km、Workout 2 次。本週 11/30（目標 18 km，10K 專項期）已跑 0 km、Workout 1 次；剩餘 5＋10＝15 km。昨天 3 km 沒跑，節奏跑與長跑不能補量，仍差 3 km。今天重訓（含核心收尾 10 分鐘）。
+- test_tabs 390 700 通過、無 JS 錯誤；已推送（8ad41ad），線上 generated 2026-12-02、data_through 2026-11-29、全時間 170 次／614.2 km。

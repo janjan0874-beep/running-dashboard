@@ -208,5 +208,15 @@
   "pace": "6:30",
   "pace_sec": 390,
   "outlier": false
+ },
+ {
+  "month": "2026-12",
+  "runs": 1,
+  "km": 2.6,
+  "hours": 0.32,
+  "time": "0:19:12",
+  "pace": "7:23",
+  "pace_sec": 443,
+  "outlier": false
  }
 ]
