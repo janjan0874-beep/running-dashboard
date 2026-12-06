@@ -658,3 +658,14 @@
 - 新增 activities.csv：2026-12-03 Evening Trail Run（跑步機，Strava 標 Trail Run）2.03 km、19:23、9:32/km（平均心率 120，頁面未顯示最高心率與熱量，https://www.strava.com/activities/21213784558）。12/3 計畫節奏跑 5 km，實際只跑 2.03 km @9:32，不是節奏課。12/4 早上尚未有活動。沒有新 Workout。
 - 週 11/23（目標 21 km，不補量週）最終已跑 9.06 km、Workout 2 次。本週 11/30（目標 18 km，10K 專項期）已跑 4.63 km（12/2 2.60＋12/3 2.03）、Workout 2 次；剩餘 10 km 長跑，合計 14.63 km，差 3.37 km。節奏跑與長跑不能補量，沒有可補的輕鬆跑日。今天重訓（含核心收尾 10 分鐘）。
 - test_tabs 390 700 通過、無 JS 錯誤；已推送（d8a2e20），線上 generated 2026-12-04、data_through 2026-12-03、全時間 172 次／618.8 km。
+
+## 2026-12-05 8:00 例行
+- 沒有新跑步（Strava 最新跑步仍是 12/3 2.03 km）。新增 workouts.csv：2026-12-04 08:31 Morning Activity（Workout）49:29、平均心率 134、最高 184、373 Cal（https://www.strava.com/activities/21221472973）。12/5 早上尚未有活動。
+- 本週 11/30（目標 18 km）已跑 4.63 km、Workout 3 次；今天輕鬆長跑 10 km，跑完 14.63 km，差 3.37 km（無可補日）。
+- test_tabs 390 700 通過、無 JS 錯誤；已推送（6ae3ddc），線上 generated 2026-12-05、data_through 2026-12-03、全時間 172 次／618.8 km。
+
+
+## 2026-12-06 8:00 例行
+- 沒有新跑步、也沒有新 Workout（Strava 最新仍是 12/3 Evening Trail Run 2.03 km、12/4 Morning Activity Workout）。12/5 計畫輕鬆長跑 10 km 沒跑；12/6 早上尚未有活動。
+- 週 11/30（目標 18 km，10K 專項期）最終已跑 4.63 km（12/2 2.60＋12/3 2.03）、Workout 3 次；今天 REVL 課程、不上跑步、不補長跑，剩餘 0 km，差 13.37 km。沒有可補的輕鬆跑日。
+- test_tabs 390 700 通過、無 JS 錯誤。
