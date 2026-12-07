@@ -200,6 +200,17 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;padding:14px 16px 10p
 .hmcard .hv{font-size:1.15rem;font-weight:700;color:#1d5fa3;font-variant-numeric:tabular-nums;margin:2px 0}
 .hmcard .hd{font-size:12.5px;color:#6b7280;line-height:1.5}
 .day .core{margin-top:4px;padding:5px 8px;border-left:3px solid var(--blue);background:#f4f7fb;color:var(--mut);font-size:12px;line-height:1.5}.day .core b{color:var(--blue);font-weight:600}
+/* 2026-12-07 泰國前減脂卡片（課表分頁、12/7–12/28 這幾週上方；淡色藍灰，與 hmcard 一致） */
+.cutcard{background:#eef4fb;border:1px solid #dbe6f3;border-radius:12px;padding:12px 14px;margin:10px 0 0;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.cutcard h3{margin:0 0 8px;font-size:.95rem;color:#1d5fa3;line-height:1.35}
+.cutgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin:0 0 8px}
+.cutgrid .cell{background:#fff;border-radius:8px;padding:6px 8px;min-width:0}
+.cutgrid .hk{font-size:11.5px;color:var(--mut);line-height:1.3}
+.cutgrid .hv{font-size:1.05rem;font-weight:700;color:#1d5fa3;font-variant-numeric:tabular-nums;line-height:1.3;margin-top:1px}
+.cutcard .tgt{font-size:13px;color:var(--fg);font-weight:600;margin:0 0 8px;line-height:1.45}
+.cutcard ul{list-style:none;margin:0;padding:0}
+.cutcard li{padding:6px 0;border-top:1px solid #dbe6f3;font-size:12.5px;color:#4b5563;line-height:1.5}
+.cutcard li:first-child{border-top:0;padding-top:0}
 /* 2026-11-04 課表日曆格式（一～日 7 欄；藍灰） */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:6px}
 .cal .wh{text-align:center;font-size:11px;color:var(--mut);font-weight:600;padding:2px 0}
@@ -267,6 +278,7 @@ footer{color:var(--mut);font-size:.75rem;text-align:center;padding:14px 16px 10p
   <section class="pane" data-tab="plan">
     <div id="today"></div>
     <div class="wkchips" id="wkchips"></div>
+    <div id="cutcard" hidden></div>
     <div id="plan"></div>
     <details class="fold"><summary>背景與假設</summary><div class="body"><div class="warn" id="caveat"></div><ul class="plain" id="assump"></ul></div></details>
     <details class="fold" id="fold_test"><summary id="test_title">10K 自我測試策略</summary><div class="body"><ol class="plain" id="testp"></ol></div></details>
@@ -595,7 +607,7 @@ function pMigrate(){try{
 function ckHTML(d){const k=pKey(d);return `<input type="checkbox" class="pck" data-k="${k}" aria-label="完成"${pGet(k)?' checked':''}>`;}
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('#plan input.pck')) pSet(t.dataset.k,t.checked);});
 function dayHTML(d,today,p){
-  const cls=d.kind==='race'?'race':(d.date===today?'today':(d.km?'':(d.kind==='str'?'str':'rest')));
+  const cls=d.kind==='race'?'race':(d.date===today?'today':(d.km?'':(d.kind==='str'||d.kind==='walk'?'str':'rest')));
   const ex=[d.pace?`配速 ${d.pace}`:'',(d.treadmill&&d.treadmill!=='—')?`跑步機 ${d.treadmill}`:''].filter(Boolean).join('・');
   return `<div class="day ${cls}"><div class="r1"><span class="dt">${d.date.slice(5).replace('-','/')}<em>${d.weekday}</em>${d.date===today?'<span class="badge">今天</span>':''}</span><span class="rt"><span class="km">${d.km?d.km+' km':''}</span>${ckHTML(d)}</span></div>
     <div class="ty">${d.type}</div>${ex?`<div class="ex">${ex}</div>`:''}<div class="nt">${d.note}</div>${d.core?`<div class="core"><b>${d.core.title}</b>｜${d.core.rounds}<br>${d.core.moves.join('・')}</div>`:''}</div>`;
@@ -605,7 +617,7 @@ let calSel=null;
 function calItem(d){
   const run=(d.kind==='run'||d.kind==='race');
   const pc=run?(d.pace||''):'';
-  const tl=/REVL/i.test(d.type||'')?'REVL 課程':d.kind==='str'?'重訓':(run?(d.kind==='race'?'比賽':'跑步')+' '+d.km+' km':'休息');
+  const tl=/REVL/i.test(d.type||'')?'REVL 課程':(d.kind==='walk'||/坡度健走/.test(d.type||''))?'坡度健走':d.kind==='str'?'重訓':(run?(d.kind==='race'?'比賽':'跑步')+' '+d.km+' km':'休息');
   return `<div class="it ${run?'run':d.kind}"><span class="tl">${tl}</span>${pc?`<span class="pc">${pc}</span>`:''}${ckHTML(d)}</div>`;
 }
 function calDetail(date,today,p){
@@ -616,8 +628,16 @@ function showWeek(wk,fromUser){
   if(!weeksMap[wk]) return; curWeek=wk; const p=D.p, today=todayStr();
   const all=p.days.filter(d=>d.week===wk);   // 整週（含已過去的日子）：計數用
   const wend=calAdd(wk,6); const t=D.a.filter(r=>r.date>=wk&&r.date<=wend).reduce((x,r)=>x+(+r.km),0);
-  const nStr=all.filter(d=>d.kind==='str'&&!/REVL/i.test(d.type||'')).length, nRevl=all.filter(d=>/REVL/i.test(d.type||'')).length, nRun=all.filter(d=>(d.kind==='run'||d.kind==='race')&&+d.km>0).length;
+  const nStr=all.filter(d=>d.kind==='str'&&!/REVL/i.test(d.type||'')).length, nWalk=all.filter(d=>d.kind==='walk'||/坡度健走/.test(d.type||'')).length, nRevl=all.filter(d=>/REVL/i.test(d.type||'')).length, nRun=all.filter(d=>(d.kind==='run'||d.kind==='race')&&+d.km>0).length;
   document.querySelectorAll('#wkchips button').forEach(b=>b.classList.toggle('on',b.dataset.wk===wk));
+  const fl=D.p.fat_loss, cutEl=$('cutcard');
+  if(cutEl){
+    const show=fl&&((fl.weeks&&fl.weeks.includes(wk))||(fl.start&&fl.end&&wk>=fl.start&&wk<=fl.end));
+    if(show){
+      cutEl.hidden=false;
+      cutEl.innerHTML=`<div class="cutcard"><h3>${fl.title}</h3><div class="cutgrid">${(fl.metrics||[]).map(m=>`<div class="cell"><div class="hk">${m.k}</div><div class="hv">${m.v}</div></div>`).join('')}</div>${fl.target?`<div class="tgt">${fl.target}</div>`:''}<ul>${(fl.rules||[]).map(r=>`<li>${r}</li>`).join('')}</ul></div>`;
+    }else{cutEl.hidden=true;cutEl.innerHTML='';}
+  }
   const dates=[...Array(7)].map((_,i)=>calAdd(wk,i));
   const vis=dates;
   if(!calSel||!vis.includes(calSel)) calSel=vis.includes(today)?today:vis[0];
@@ -627,7 +647,7 @@ function showWeek(wk,fromUser){
     return `<div class="day${dt<today?' past':''}${dt===today?' today':''}${dt===calSel?' sel':''}" data-date="${dt}"><span class="dt">${lab}</span><span class="km">${km?km+' km':''}</span>${ds.map(calItem).join('')}</div>`;
   }).join('');
   $('plan').innerHTML=`<div class="panel week"><h3>週起 ${wk.slice(5).replace('-','/')}<span>已跑 ${f1(t)} km</span></h3>
-    <div class="wkcnt">重訓 <b>${nStr}</b> 次・跑步 <b>${nRun}</b> 次${nRevl?`・REVL <b>${nRevl}</b> 次`:''}</div>
+    <div class="wkcnt">重訓 <b>${nStr}</b> 次・跑步 <b>${nRun}</b> 次${nWalk?`・坡度健走 <b>${nWalk}</b> 次`:''}${nRevl?`・REVL <b>${nRevl}</b> 次`:''}</div>
     <div class="cal">${['一','二','三','四','五','六','日'].map(x=>`<div class="wh">${x}</div>`).join('')}${cells}</div>
     <div class="caldet">${calDetail(calSel,today,p)}</div></div>`;
   if(fromUser){const b=document.querySelector('#wkchips button.on'); b&&b.scrollIntoView({inline:'center',block:'nearest'});}
