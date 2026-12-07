@@ -621,5 +621,12 @@
   "runs": 2,
   "partial": true,
   "rolling4": 7.78
+ },
+ {
+  "week": "2026-12-07",
+  "km": 0,
+  "runs": 0,
+  "partial": true,
+  "rolling4": null
  }
 ]

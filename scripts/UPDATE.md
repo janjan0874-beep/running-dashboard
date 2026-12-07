@@ -668,4 +668,4 @@
 ## 2026-12-06 8:00 例行
 - 沒有新跑步、也沒有新 Workout（Strava 最新仍是 12/3 Evening Trail Run 2.03 km、12/4 Morning Activity Workout）。12/5 計畫輕鬆長跑 10 km 沒跑；12/6 早上尚未有活動。
 - 週 11/30（目標 18 km，10K 專項期）最終已跑 4.63 km（12/2 2.60＋12/3 2.03）、Workout 3 次；今天 REVL 課程、不上跑步、不補長跑，剩餘 0 km，差 13.37 km。沒有可補的輕鬆跑日。
-- test_tabs 390 700 通過、無 JS 錯誤。
+- test_tabs 390 700 通過、無 JS 錯誤；已推送（b6a715c），線上 generated 2026-12-06、data_through 2026-12-03、全時間 172 次／618.8 km。
