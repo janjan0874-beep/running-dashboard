@@ -677,3 +677,8 @@
 - 課表分頁在 12/7、12/14、12/21、12/28 這幾週上方顯示「泰國前減脂（12/7–12/28）」卡片（`#cutcard`，樣式比照淡色 hmcard）：每日 2,000 kcal、蛋白質 140 g、脂肪 60 g、碳水 225 g（跑步日與 REVL 日碳水放在練前與練後）、每日步數 10,000 步、目標 12/28 體重 69.5 kg、體脂 15%；每週日早上空腹量體重、體脂、腰圍回報；每週體重下降超過 1.0 kg 就加 200 kcal（加碳水）；酒精這三週不喝；早餐維持 F&N 高蛋白豆奶＋Farmers Union 希臘優格＋肌酸，晚餐 Meiji High Protein 照舊。資料在 `make_plan.py` 的 `FAT_LOSS`，寫進 `plan.json`。
 - 備份：`make_plan.pre_fatloss1207.py`、`index_template.pre_fatloss1207.html`、`test_tabs.pre_fatloss1207.py`、`UPDATE.pre_fatloss1207.md`。
 - test_tabs 390 700 通過、無 JS 錯誤；課表分頁減脂卡片與週三坡度健走顯示正常，未恢復飲食分頁。
+
+## 2026-12-08 12/12、12/13 對調（使用者同意）
+- 12/12 週六改「REVL 課程」，備註「REVL Sweat Team 9:00。不跑步。」（已預約 9:00 Sweat Team）；12/13 週日改「輕鬆跑」7 km，配速 7:20/km、跑步機 8.2 km/h（0%），備註「由週六移來（週六上 REVL）。全程 7:20/km，心率守 Zone 2。週日早上空腹量體重、體脂、腰圍回報。」
+- 週目標 15 km 不變（3＋5＋7）。週日 REVL 檢查 `REVL_EXEMPT` 加入 2026-12-13（只這一週日例外）。只改這兩天。
+- 備份 `make_plan.pre_swap1212.py`。
