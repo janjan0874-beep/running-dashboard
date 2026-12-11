@@ -694,3 +694,9 @@
 - 12/13 週日輕鬆跑由 10 km 回到 7 km（配速 7:20/km、跑步機 8.2 km/h），備註回到「由週六移來（週六上 REVL）。全程 7:20/km，心率守 Zone 2。週日早上空腹量體重、體脂、腰圍回報。」，拿掉 12/09 動態補量那句。
 - 動態補量：`plan_adjust.json` 刪除 12/09 早上寫入的 12/13 7→10 km 條目；`adjust_week.py` 的 `MANUAL_LOCK` 加入 2026-12-13，之後 8:00 例行不會再把補量加到 12/13。今天 12/9 跑了 3 km 後，本週 12/7 目標 15 km＝3＋5＋7。
 - 備份：`make_plan.pre_makeup1209.py`、`adjust_week.pre_makeup1209.py`、`plan_adjust.pre_makeup1209.json`、`test_tabs.pre_makeup1209.py`、`UPDATE.pre_makeup1209.md`、`plan.pre_makeup1209.md`、`plan_json.pre_makeup1209.json`。
+
+## 2026-12-10 8:00 例行
+- 新增 activities.csv：2026-12-09 Evening Trail Run 1.78 km、15:39、8:47/km（https://www.strava.com/activities/21284999583）。新增 workouts.csv：2026-12-09 19:50 Evening Activity（Workout）0:22:36、平均心率 117、最高 147、106 Cal（https://www.strava.com/activities/21284781835）。12/10 早上尚未有活動。
+- 12/9 計畫輕鬆跑（補 12/8）3 km＋坡度健走 25 分鐘。實跑 1.78 km，少 1.22 km。使用者 12/9 19:02 說「今天5」，Strava 沒有 5 km 跑步，跑量只算 Strava 1.78 km。
+- 本週 12/7（目標 15 km）已跑 1.78 km、Workout 3 次（12/7、12/8、12/9）。動態補量：無（12/13 已鎖定 7 km，12/10 是間歇）。剩餘：12/10 間歇 5 km、12/13 輕鬆跑 7 km，合計 12 km；實際＋剩餘 13.78 km，仍差 1.22 km。今天間歇 5×800 m 5 km。
+- test_tabs 390 700 本機與線上通過、無 JS 錯誤；已推送（1c9cced），線上 generated 2026-12-10、data_through 2026-12-09、全時間 173 次／620.6 km。
