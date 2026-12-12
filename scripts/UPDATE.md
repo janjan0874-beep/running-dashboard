@@ -717,3 +717,17 @@
 - 使用者 12/12 要求之後的間歇跑排在後港操場（Hougang Stadium，8 道 400 m 標準跑道，每日 4:30–21:30 開放）。只改 12/13 起名稱為「間歇」的 4 堂課的說明（note）：12/24 間歇 3×800 m、2027-01-07 間歇 5×1 km、2027-01-21 間歇 6×800 m、2027-02-04 間歇 4×1.5 km。日期、距離、配速、跑步機欄、過去日期、輕鬆跑、坡度健走、重訓、REVL、長跑、配速模擬／節奏跑／HM 配速／閾值／測試前調整、減脂卡片與其他分頁都不動。
 - 說明改寫為：地點後港操場；暖身 1 km＝2.5 圈；每趟圈數與單圈目標秒數（5:20/km＝每 400 m 圈 128 秒、每 800 m 4:16；5:10/km＝每圈 124 秒、每 1 km 5:10、每 1.5 km 7:45；5:05/km＝每圈 122 秒、每 800 m 4:04）；趟間恢復 1 圈慢跑（400 m）；原本的跑步機速度改標為「雨天或雷雨關場備案：跑步機 …（0% 坡度）」。02-04 原說明的「合計約 7 km」拿掉。
 - 備份：make_plan.pre_hougang1212.py、UPDATE.pre_hougang1212.md、plan.pre_hougang1212.md、plan_json.pre_hougang1212.json、plan_adjust.pre_hougang1212.json、test_tabs.pre_hougang1212.py。test_tabs.py 不需修改。
+
+## 2026-12-12 REVL 不固定週日，依 Mindbody 預約動態排（使用者：「REVL的課不是只有週日」「我是看心情約」，並回覆 Yes）
+- 使用者 2026-12-12 確認 REVL 不固定在週日，平日或週末看心情預約。課表改成依 Gmail Mindbody 預約信動態排，不再把週日寫死成 REVL。
+- make_plan.py：拿掉「週日只上 REVL」的鎖定（REVL_FROM、REVL_EXEMPT）與 build() 裡的週日 REVL 檢查。
+- 12/13 週日：Gmail 預約信確認 13/12/2026 10:30 Complete，沒有取消信。改為「REVL 課程」0 km，備註「REVL Complete 10:30（依 Mindbody 預約）。不跑步。週日早上空腹量體重、體脂、腰圍回報。」週目標 15 km 不變（本週已開始，只印不足警告）。adjust_week.py 的 MANUAL_LOCK 仍含 2026-12-13，且 12/13 已不是跑步日，補量不會加到 12/13。
+- 12/20 起之後每個原本寫死「REVL 課程」的週日（12/20、12/27、2027-01-03、01-10、01-17、01-24、01-31、02-07、02-14、02-28、03-07、03-14）改為 kind=rest、「彈性（REVL 或休息）」，備註「REVL 不固定週日，依實際 Mindbody 預約動態調整；沒約 REVL 就休息（一樣走滿 10,000 步）。」原本的「週日回報：體重、體脂、腰圍、疲勞度（1–5 分）。」保留。過去的週日、其他平日、跑步距離、後港操場間歇說明、減脂卡片與其他分頁不動。
+- **每日 8:00 例行 REVL 同步規則（2026-12-12 起）**：
+  1. 每天查 Gmail from:mindbodyonline.com 的 REVL 預約信，找出今天起的預約；有取消信（主旨含 Cancelled）的那堂不算。
+  2. 把 REVL 排在實際預約的那一天，寫上課名與時間（例：「REVL Complete 10:30（依 Mindbody 預約）。不跑步。」）。
+  3. 平日約 Move／Perform：算該週一堂重訓，該週少排一堂重訓，不重複排重訓。
+  4. 約 Sweat Team／Complete 的當天不排長跑或間歇；被移走的長跑或間歇改到當週沒有 REVL 的日子。若週六與週日都約 REVL，不在同一天疊兩堂高強度，長跑改用當週平日輕鬆跑處理，不硬塞。
+  5. 已過去的日子不動；改動後距離一律整數 km。
+- 備份：make_plan.pre_revlflex1212.py、adjust_week.pre_revlflex1212.py、UPDATE.pre_revlflex1212.md、test_tabs.pre_revlflex1212.py、plan.pre_revlflex1212.md、plan_json.pre_revlflex1212.json、plan_adjust.pre_revlflex1212.json。adjust_week.py 與 test_tabs.py 不需修改。
+- 課表日曆格子原本只要名稱含 REVL 就顯示「REVL 課程」，週計數也把含 REVL 的日子算成 REVL 次數；為了讓「彈性（REVL 或休息）」在日曆上照原樣顯示、且不算成 REVL 次數，index_template.html 的 calItem() 與週計數各加一個「名稱以『彈性』開頭」的判斷，其他顯示不變。備份 index_template.pre_revlflex1212.html。

@@ -617,7 +617,7 @@ let calSel=null;
 function calItem(d){
   const run=(d.kind==='run'||d.kind==='race');
   const pc=run?(d.pace||''):'';
-  const tl=/REVL/i.test(d.type||'')?'REVL 課程':(d.kind==='walk'||/坡度健走/.test(d.type||''))?'坡度健走':d.kind==='str'?'重訓':(run?(d.kind==='race'?'比賽':'跑步')+' '+d.km+' km':'休息');
+  const tl=/^彈性/.test(d.type||'')?d.type:(/REVL/i.test(d.type||'')?'REVL 課程':(d.kind==='walk'||/坡度健走/.test(d.type||''))?'坡度健走':d.kind==='str'?'重訓':(run?(d.kind==='race'?'比賽':'跑步')+' '+d.km+' km':'休息'));
   return `<div class="it ${run?'run':d.kind}"><span class="tl">${tl}</span>${pc?`<span class="pc">${pc}</span>`:''}${ckHTML(d)}</div>`;
 }
 function calDetail(date,today,p){
@@ -628,7 +628,7 @@ function showWeek(wk,fromUser){
   if(!weeksMap[wk]) return; curWeek=wk; const p=D.p, today=todayStr();
   const all=p.days.filter(d=>d.week===wk);   // 整週（含已過去的日子）：計數用
   const wend=calAdd(wk,6); const t=D.a.filter(r=>r.date>=wk&&r.date<=wend).reduce((x,r)=>x+(+r.km),0);
-  const nStr=all.filter(d=>d.kind==='str'&&!/REVL/i.test(d.type||'')).length, nWalk=all.filter(d=>d.kind==='walk'||/坡度健走/.test(d.type||'')).length, nRevl=all.filter(d=>/REVL/i.test(d.type||'')).length, nRun=all.filter(d=>(d.kind==='run'||d.kind==='race')&&+d.km>0).length;
+  const nStr=all.filter(d=>d.kind==='str'&&!/REVL/i.test(d.type||'')).length, nWalk=all.filter(d=>d.kind==='walk'||/坡度健走/.test(d.type||'')).length, nRevl=all.filter(d=>/REVL/i.test(d.type||'')&&!/^彈性/.test(d.type||'')).length, nRun=all.filter(d=>(d.kind==='run'||d.kind==='race')&&+d.km>0).length;
   document.querySelectorAll('#wkchips button').forEach(b=>b.classList.toggle('on',b.dataset.wk===wk));
   const fl=D.p.fat_loss, cutEl=$('cutcard');
   if(cutEl){
