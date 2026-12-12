@@ -700,3 +700,15 @@
 - 12/9 計畫輕鬆跑（補 12/8）3 km＋坡度健走 25 分鐘。實跑 1.78 km，少 1.22 km。使用者 12/9 19:02 說「今天5」，Strava 沒有 5 km 跑步，跑量只算 Strava 1.78 km。
 - 本週 12/7（目標 15 km）已跑 1.78 km、Workout 3 次（12/7、12/8、12/9）。動態補量：無（12/13 已鎖定 7 km，12/10 是間歇）。剩餘：12/10 間歇 5 km、12/13 輕鬆跑 7 km，合計 12 km；實際＋剩餘 13.78 km，仍差 1.22 km。今天間歇 5×800 m 5 km。
 - test_tabs 390 700 本機與線上通過、無 JS 錯誤；已推送（1c9cced），線上 generated 2026-12-10、data_through 2026-12-09、全時間 173 次／620.6 km。
+
+## 2026-12-12 8:00 例行
+- 沒有新跑步（Strava 最新跑步仍是 12/9 Evening Trail Run 1.78 km）。新增 workouts.csv：2026-12-11 22:21 Night Activity（Workout）0:38:22、平均心率 100、最高 130、104 Cal（https://www.strava.com/activities/21309399095）。12/10、12/12 沒有活動。
+- 12/11 計畫重訓。Strava 12/11 有 Workout 38:22。
+- 本週 12/7（目標 15 km）已跑 1.78 km、Workout 4 次（12/7、12/8、12/9、12/11）。動態補量：無（12/13 已鎖定 7 km）。剩餘：12/13 輕鬆跑 7 km；實際＋剩餘 8.78 km，仍差 6.22 km。今天 REVL Sweat Team 9:00，不跑步。
+- 推送時遠端已有 12/11 的 commit 8b3d38e（只改 generated 日期與 UPDATE.md 補記 12/10），rebase 後保留今天的 generated 2026-12-12 再推送（bb8af36）。
+- test_tabs 390 700 本機與線上通過、無 JS 錯誤；線上 generated 2026-12-12、data_through 2026-12-09、workouts through 2026-12-11。
+
+## 2026-12-12 減脂卡片數字更新（使用者確認）
+- 使用者 12/12 實測體重 72.9 kg、體脂 18%，同意只改課表分頁「泰國前減脂（12/7–12/28）」卡片。訓練日、跑量、課表與其他分頁不動。
+- 卡片改為：起點 72.9 kg、體脂 18%（12/12 實測）；12/28 目標體重 71.0 kg、體脂 16%；70.0 kg 目標放在 4 週內、1 月中旬完成。每日飲食目標改為熱量 1,850 kcal、蛋白質 150 g、脂肪 50 g、碳水 200 g、步數 10,000 步。每週日早上空腹量體重、體脂、腰圍回報，以及每週體重下降超過 1.0 kg 就加 200 kcal（加碳水），兩條規則保留。
+- 備份：`make_plan.pre_fatloss1212.py`、`test_tabs.pre_fatloss1212.py`、`UPDATE.pre_fatloss1212.md`、`plan.pre_fatloss1212.md`、`plan_json.pre_fatloss1212.json`、`plan_adjust.pre_fatloss1212.json`。
