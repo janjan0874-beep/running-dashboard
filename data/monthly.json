@@ -211,12 +211,12 @@
  },
  {
   "month": "2026-12",
-  "runs": 3,
-  "km": 6.41,
-  "hours": 0.9,
-  "time": "0:54:14",
-  "pace": "8:28",
-  "pace_sec": 508,
+  "runs": 4,
+  "km": 10.59,
+  "hours": 1.41,
+  "time": "1:24:28",
+  "pace": "7:59",
+  "pace_sec": 479,
   "outlier": false
  }
 ]
