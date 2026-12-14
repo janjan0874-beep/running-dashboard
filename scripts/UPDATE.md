@@ -749,3 +749,7 @@
 - make_plan.py：12/8–12/28 減脂期規定週一必須有重訓，所以把 2026-12-14 加入 STR_EXEMPT，重訓改建置檢查才會通過。
 - adjust_week.py：MANUAL_LOCK 加入 2026-12-14、2026-12-15、2026-12-17，之後每日 8:00 動態補量不會把公里加到 12/17 的輕鬆跑 3 km。
 - 備份：make_plan.pre_swap1214.py、adjust_week.pre_swap1214.py、UPDATE.pre_swap1214.md、plan.pre_swap1214.md、plan_json.pre_swap1214.json、plan_adjust.pre_swap1214.json、test_tabs.pre_swap1214.py。test_tabs.py 不需修改。
+
+## 2026-12-14 12/17 說明改為「週四」（使用者要求）
+- 12/17 週四輕鬆跑 3 km 的說明由「週二短的輕鬆跑；全程 7:20/km，可對話。」改為「週四短的輕鬆跑；全程 7:20/km，可對話。」。其他不動。
+- 備份：make_plan.pre_thu1217.py、plan_json.pre_thu1217.json、UPDATE.pre_thu1217.md。
