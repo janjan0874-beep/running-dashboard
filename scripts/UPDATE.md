@@ -739,3 +739,13 @@
 - 02-25 @5:15/km：每趟 5 圈 10:30、每 400 m 圈 126 秒；恢復 0.5 km＝1.25 圈慢跑。
 - 三堂都加上雨天或雷雨關場備案，沿用原本跑步機速度（0% 坡度）。
 - 備份：make_plan.pre_hougang1214.py、UPDATE.pre_hougang1214.md、plan.pre_hougang1214.md、plan_json.pre_hougang1214.json、plan_adjust.pre_hougang1214.json、test_tabs.pre_hougang1214.py。test_tabs.py 不需修改。
+
+## 2026-12-14 本週對調：今天跑配速模擬（使用者要求）
+- 使用者 12/14 週一想今天跑間歇，本週 12/14 週對調三天：
+  - 12/14 週一：改為「配速模擬 3×1.5 km」6 km，內容（配速、跑步機、後港操場說明）照原 12/17。
+  - 12/15 週二：改為「重訓」，含重訓後 10 分鐘核心收尾，照原 12/14。
+  - 12/17 週四：改為「輕鬆跑」3 km，內容照原 12/15（說明仍是「週二短的輕鬆跑；全程 7:20/km，可對話。」）。
+- 12/16 坡度健走、12/18 重訓、12/19 輕鬆長跑 11 km、12/20 彈性日不動。本週計畫合計 6＋3＋11＝20 km，週目標 20 km 不變。其他週不動。
+- make_plan.py：12/8–12/28 減脂期規定週一必須有重訓，所以把 2026-12-14 加入 STR_EXEMPT，重訓改建置檢查才會通過。
+- adjust_week.py：MANUAL_LOCK 加入 2026-12-14、2026-12-15、2026-12-17，之後每日 8:00 動態補量不會把公里加到 12/17 的輕鬆跑 3 km。
+- 備份：make_plan.pre_swap1214.py、adjust_week.pre_swap1214.py、UPDATE.pre_swap1214.md、plan.pre_swap1214.md、plan_json.pre_swap1214.json、plan_adjust.pre_swap1214.json、test_tabs.pre_swap1214.py。test_tabs.py 不需修改。
