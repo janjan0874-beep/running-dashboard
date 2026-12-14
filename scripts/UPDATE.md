@@ -731,3 +731,11 @@
   5. 已過去的日子不動；改動後距離一律整數 km。
 - 備份：make_plan.pre_revlflex1212.py、adjust_week.pre_revlflex1212.py、UPDATE.pre_revlflex1212.md、test_tabs.pre_revlflex1212.py、plan.pre_revlflex1212.md、plan_json.pre_revlflex1212.json、plan_adjust.pre_revlflex1212.json。adjust_week.py 與 test_tabs.py 不需修改。
 - 課表日曆格子原本只要名稱含 REVL 就顯示「REVL 課程」，週計數也把含 REVL 的日子算成 REVL 次數；為了讓「彈性（REVL 或休息）」在日曆上照原樣顯示、且不算成 REVL 次數，index_template.html 的 calItem() 與週計數各加一個「名稱以『彈性』開頭」的判斷，其他顯示不變。備份 index_template.pre_revlflex1212.html。
+
+## 2026-12-14 其餘 3 堂分段速度課改排後港操場（使用者同意）
+- 使用者同意把 12/17 配速模擬 3×1.5 km、2027-02-18 測試前調整 3×1 km、2027-02-25 閾值 3×2 km 也排到後港操場，格式同 12/12 的 4 堂間歇（5e3984c）。只改這 3 天的說明（note）；日期、距離、配速欄、跑步機欄與其他內容不動。
+- 12/17 @5:20/km：每趟 3.75 圈 8:00、每 400 m 圈 128 秒；恢復 400 m＝1 圈慢跑。
+- 02-18 @5:10/km：原課表暖身為 1.5 km，保留為 3.75 圈暖身（1.5 km），沒有改成 1 km；每趟 2.5 圈 5:10、每 400 m 圈 124 秒；恢復 400 m＝1 圈慢跑。
+- 02-25 @5:15/km：每趟 5 圈 10:30、每 400 m 圈 126 秒；恢復 0.5 km＝1.25 圈慢跑。
+- 三堂都加上雨天或雷雨關場備案，沿用原本跑步機速度（0% 坡度）。
+- 備份：make_plan.pre_hougang1214.py、UPDATE.pre_hougang1214.md、plan.pre_hougang1214.md、plan_json.pre_hougang1214.json、plan_adjust.pre_hougang1214.json、test_tabs.pre_hougang1214.py。test_tabs.py 不需修改。
