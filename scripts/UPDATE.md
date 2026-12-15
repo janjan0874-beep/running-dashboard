@@ -753,3 +753,10 @@
 ## 2026-12-14 12/17 說明改為「週四」（使用者要求）
 - 12/17 週四輕鬆跑 3 km 的說明由「週二短的輕鬆跑；全程 7:20/km，可對話。」改為「週四短的輕鬆跑；全程 7:20/km，可對話。」。其他不動。
 - 備份：make_plan.pre_thu1217.py、plan_json.pre_thu1217.json、UPDATE.pre_thu1217.md。
+
+## 2026-12-15 12/14 配速模擬移到 12/17（使用者要求）
+- 12/14 配速模擬 3×1.5 km（6 km）沒跑完，Strava 當天只有 1.78 km。關鍵課移到 12/17 週四，取代原本的輕鬆跑 3 km。
+- 12/17 改為「配速模擬 3×1.5 km」6 km，配速、跑步機、說明（後港操場版）都跟 12/14 相同。12/14 與其他日子不動，12/19 週六 11 km 長跑不動。
+- 12/17 原本就在 adjust_week.py 的 MANUAL_LOCK，維持不變；模擬 12/15–12/19 各天，動態補量都沒有改 12/17。建置檢查沒有擋，STR_EXEMPT 不用改。
+- 本週計畫逐日加總變成 6（12/14）＋6（12/17）＋11（12/19）＝23 km；週目標仍顯示 20 km。
+- 備份：make_plan.pre_makeup1217.py、adjust_week.pre_makeup1217.py、UPDATE.pre_makeup1217.md、plan.pre_makeup1217.md、plan_json.pre_makeup1217.json、plan_adjust.pre_makeup1217.json、test_tabs.pre_makeup1217.py。
