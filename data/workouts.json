@@ -1,17 +1,17 @@
 {
- "through": "2026-12-13",
+ "through": "2026-12-14",
  "first_workout": "2025-03-22",
  "run_detail_from": "2025-03-20",
  "run_week_from": "2025-03-24",
- "run_through": "2026-12-12",
- "workout_through": "2026-12-13",
+ "run_through": "2026-12-14",
+ "workout_through": "2026-12-14",
  "target_per_week": 2,
  "strength_types": [
   "Workout",
   "HIIT"
  ],
  "type_counts": {
-  "Workout": 238,
+  "Workout": 239,
   "HIIT": 1,
   "Swim": 2,
   "Stair-Stepper": 1,
@@ -3176,6 +3176,19 @@
    "cal": 453,
    "strength": true,
    "url": "https://www.strava.com/activities/21326941489"
+  },
+  {
+   "date": "2026-12-14",
+   "start": "20:53",
+   "name": "Evening Activity",
+   "type": "Workout",
+   "elapsed": "0:41:54",
+   "elapsed_sec": 2514,
+   "avg_hr": 110,
+   "max_hr": 152,
+   "cal": 171,
+   "strength": true,
+   "url": "https://www.strava.com/activities/21342195996"
   }
  ],
  "weekly": [
@@ -4452,6 +4465,20 @@
    "cal": 1859,
    "hr_sum": 791,
    "hr_n": 6
+  },
+  {
+   "week": "2026-12-14",
+   "complete": false,
+   "run_sec": 989,
+   "n": 1,
+   "n_workout": 1,
+   "n_hiit": 0,
+   "strength_sec": 2514,
+   "other_n": 0,
+   "other_sec": 0,
+   "cal": 171,
+   "hr_sum": 110,
+   "hr_n": 1
   }
  ],
  "monthly": [
@@ -4751,17 +4778,17 @@
   },
   {
    "month": "2026-12",
-   "run_n": 4,
-   "run_sec": 5068,
-   "n": 8,
-   "n_workout": 8,
+   "run_n": 5,
+   "run_sec": 6057,
+   "n": 9,
+   "n_workout": 9,
    "n_hiit": 0,
-   "strength_sec": 21589,
+   "strength_sec": 24103,
    "other_n": 0,
    "other_sec": 0,
-   "cal": 2376,
-   "hr_sum": 1023,
-   "hr_n": 8
+   "cal": 2547,
+   "hr_sum": 1133,
+   "hr_n": 9
   }
  ]
 }
