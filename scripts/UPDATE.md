@@ -760,3 +760,7 @@
 - 12/17 原本就在 adjust_week.py 的 MANUAL_LOCK，維持不變；模擬 12/15–12/19 各天，動態補量都沒有改 12/17。建置檢查沒有擋，STR_EXEMPT 不用改。
 - 本週計畫逐日加總變成 6（12/14）＋6（12/17）＋11（12/19）＝23 km；週目標仍顯示 20 km。
 - 備份：make_plan.pre_makeup1217.py、adjust_week.pre_makeup1217.py、UPDATE.pre_makeup1217.md、plan.pre_makeup1217.md、plan_json.pre_makeup1217.json、plan_adjust.pre_makeup1217.json、test_tabs.pre_makeup1217.py。
+
+## 2026-12-16 8:00 例行
+- 新增 activities.csv：2026-12-15 Run 2.15 km 16:08 7:30（…/21353523364）；workouts.csv：2026-12-15 19:53 Workout 0:34:37（…/21353305223）。
+- Gmail Mindbody：12/15 新預約 12/20 週日 10:30 Complete，無取消信。12/20 由彈性日改為「REVL 課程」（同 12/13 寫法）。備份 make_plan.pre_revl1220.py。

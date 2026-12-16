@@ -1151,12 +1151,12 @@
   {
    "date": "2026-12-20",
    "weekday": "週日",
-   "kind": "rest",
-   "type": "彈性（REVL 或休息）",
+   "kind": "str",
+   "type": "REVL 課程",
    "km": 0,
    "pace": "",
    "treadmill": "",
-   "note": "REVL 不固定週日，依實際 Mindbody 預約動態調整；沒約 REVL 就休息（一樣走滿 10,000 步）。週日回報：體重、體脂、腰圍、疲勞度（1–5 分）。",
+   "note": "REVL Complete 10:30（依 Mindbody 預約）。不跑步。週日早上空腹量體重、體脂、腰圍回報。",
    "week": "2026-12-14"
   },
   {
