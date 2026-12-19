@@ -764,3 +764,10 @@
 ## 2026-12-16 8:00 例行
 - 新增 activities.csv：2026-12-15 Run 2.15 km 16:08 7:30（…/21353523364）；workouts.csv：2026-12-15 19:53 Workout 0:34:37（…/21353305223）。
 - Gmail Mindbody：12/15 新預約 12/20 週日 10:30 Complete，無取消信。12/20 由彈性日改為「REVL 課程」（同 12/13 寫法）。備份 make_plan.pre_revl1220.py。
+
+## 2026-12-18 8:00 例行
+- 沒有新跑步（Strava 最新跑步仍是 12/15 Evening Run 2.15 km）。新增 workouts.csv：2026-12-17 20:09 Evening Activity（Workout）0:43:48、平均心率 101、最高 133、135 Cal（https://www.strava.com/activities/21377018317）。12/16 Workout 已在檔內。12/18 早上尚未有活動。
+- 12/17 計畫配速模擬 3×1.5 km 6 km，Strava 沒有跑步。過去日期不動，不把這堂移到 12/18 重訓、12/19 長跑或 12/20 REVL Complete。
+- Gmail Mindbody：今天起仍只有 12/20 週日 10:30 Complete，無取消信。課表不改。
+- 本週 12/14 已跑 3.93 km、Workout 4 次。動態補量：無（剩餘只有 12/19 長跑 11 km，長跑不補）。
+- test_tabs 390 700 本機與線上通過、無 JS 錯誤；已推送（be8bfda），線上 generated 2026-12-18、data_through 2026-12-15。
