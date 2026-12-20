@@ -778,3 +778,10 @@
 - Gmail Mindbody：今天起仍只有 12/20 週日 10:30 Complete，無取消信。課表不改。
 - 本週 12/14 已跑 3.93 km、Workout 4 次。動態補量：無（剩餘只有 12/19 長跑 11 km，長跑不補）。
 - test_tabs 390 700 本機與線上通過、無 JS 錯誤；已推送（d58456b），線上 generated 2026-12-19、data_through 2026-12-15。
+
+## 2026-12-20 8:00 例行
+- Strava 瀏覽器確認：12/15 之後沒有新跑步，最新跑步仍是 12/15 Evening Run 2.15 km。新增 workouts.csv：2026-12-19 16:09 Afternoon Activity（Workout）0:57:34、平均心率 159、最高 181、629 Cal（https://www.strava.com/activities/21399643332）；2026-12-19 17:26 Afternoon Activity（Workout）0:58:15、平均心率 137、最高 175、467 Cal（https://www.strava.com/activities/21399643479）。
+- 12/19 計畫輕鬆長跑 11 km，Strava 沒有跑步，只有上述兩筆 Workout。過去日期不動，今天 12/20 是 REVL Complete，不把長跑移到今天。
+- Gmail Mindbody：after:2026/12/15 只有 12/15 的 12/20 週日 10:30 Complete 預約信；subject:Cancelled after:2026/12/14 沒有取消信。課表不改。
+- 本週 12/14 已跑 3.93 km、Workout 6 次。動態補量：無（本週今天起沒有可補的跑步日）。
+- test_tabs 390 700 本機與線上通過、無 JS 錯誤；已推送（37e9815），線上 generated 2026-12-20、data_through 2026-12-15。
