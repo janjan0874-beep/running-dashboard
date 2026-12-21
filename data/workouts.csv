@@ -248,3 +248,5 @@ date,start_time,name,type,elapsed,moving,avg_hr,max_hr,calories,distance_km,url
 2026-12-17,20:09,Evening Activity,Workout,0:43:48,0:43:48,101,133,135,0.000,https://www.strava.com/activities/21377018317
 2026-12-19,16:09,Afternoon Activity,Workout,0:57:34,0:57:34,159,181,629,0.000,https://www.strava.com/activities/21399643332
 2026-12-19,17:26,Afternoon Activity,Workout,0:58:15,0:58:15,137,175,467,0.000,https://www.strava.com/activities/21399643479
+2026-12-20,10:36,Morning Activity,Workout,0:57:37,0:57:37,150,185,548,0.000,https://www.strava.com/activities/21405411446
+2026-12-20,21:32,Night Activity,Workout,1:01:49,1:01:49,101,134,223,0.000,https://www.strava.com/activities/21411196144

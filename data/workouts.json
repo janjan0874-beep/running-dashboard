@@ -1,17 +1,17 @@
 {
- "through": "2026-12-19",
+ "through": "2026-12-20",
  "first_workout": "2025-03-22",
  "run_detail_from": "2025-03-20",
  "run_week_from": "2025-03-24",
  "run_through": "2026-12-15",
- "workout_through": "2026-12-19",
+ "workout_through": "2026-12-20",
  "target_per_week": 2,
  "strength_types": [
   "Workout",
   "HIIT"
  ],
  "type_counts": {
-  "Workout": 244,
+  "Workout": 246,
   "HIIT": 1,
   "Swim": 2,
   "Stair-Stepper": 1,
@@ -3254,6 +3254,32 @@
    "cal": 467,
    "strength": true,
    "url": "https://www.strava.com/activities/21399643479"
+  },
+  {
+   "date": "2026-12-20",
+   "start": "10:36",
+   "name": "Morning Activity",
+   "type": "Workout",
+   "elapsed": "0:57:37",
+   "elapsed_sec": 3457,
+   "avg_hr": 150,
+   "max_hr": 185,
+   "cal": 548,
+   "strength": true,
+   "url": "https://www.strava.com/activities/21405411446"
+  },
+  {
+   "date": "2026-12-20",
+   "start": "21:32",
+   "name": "Night Activity",
+   "type": "Workout",
+   "elapsed": "1:01:49",
+   "elapsed_sec": 3709,
+   "avg_hr": 101,
+   "max_hr": 134,
+   "cal": 223,
+   "strength": true,
+   "url": "https://www.strava.com/activities/21411196144"
   }
  ],
  "weekly": [
@@ -4533,17 +4559,17 @@
   },
   {
    "week": "2026-12-14",
-   "complete": false,
+   "complete": true,
    "run_sec": 1957,
-   "n": 6,
-   "n_workout": 6,
+   "n": 8,
+   "n_workout": 8,
    "n_hiit": 0,
-   "strength_sec": 16348,
+   "strength_sec": 23514,
    "other_n": 0,
    "other_sec": 0,
-   "cal": 1714,
-   "hr_sum": 729,
-   "hr_n": 6
+   "cal": 2485,
+   "hr_sum": 980,
+   "hr_n": 8
   }
  ],
  "monthly": [
@@ -4845,15 +4871,15 @@
    "month": "2026-12",
    "run_n": 6,
    "run_sec": 7025,
-   "n": 14,
-   "n_workout": 14,
+   "n": 16,
+   "n_workout": 16,
    "n_hiit": 0,
-   "strength_sec": 37937,
+   "strength_sec": 45103,
    "other_n": 0,
    "other_sec": 0,
-   "cal": 4090,
-   "hr_sum": 1752,
-   "hr_n": 14
+   "cal": 4861,
+   "hr_sum": 2003,
+   "hr_n": 16
   }
  ]
 }
