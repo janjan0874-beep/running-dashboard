@@ -633,14 +633,14 @@
   "week": "2026-12-14",
   "km": 3.93,
   "runs": 2,
-  "partial": true,
-  "rolling4": 6.42
+  "partial": false,
+  "rolling4": 5.89
  },
  {
   "week": "2026-12-21",
-  "km": 0,
-  "runs": 0,
+  "km": 5.16,
+  "runs": 1,
   "partial": true,
-  "rolling4": null
+  "rolling4": 7.18
  }
 ]
