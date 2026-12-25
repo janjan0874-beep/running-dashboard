@@ -1218,44 +1218,66 @@
    "date": "2026-12-25",
    "weekday": "週五",
    "kind": "str",
-   "type": "XYCO Hot Sculpt 50",
+   "type": "XYCO Hot Sculpt 50＋坡度健走",
    "km": 0,
    "pace": "",
    "treadmill": "",
-   "note": "13:30 XYCO MAT（Mohd Sultan）Hot Sculpt 50，Marianne，座位 7（ClassPass 預約）。當作當天重訓，健身房重訓免做。",
-   "week": "2026-12-21"
+   "note": "13:30 XYCO MAT（Mohd Sultan）Hot Sculpt 50，Marianne，座位 7（ClassPass 預約）。課後或晚間加做 30 分鐘坡度健走（跑步機 5.5 km/h、坡度 10%，心率 135 以下），不跑步。",
+   "week": "2026-12-21",
+   "core": {
+    "title": "核心收尾 10 分鐘（重訓後）",
+    "rounds": "2 輪，動作間休息 30 秒",
+    "moves": [
+     "羅馬椅抬膝 Captain's chair knee raise 12 下",
+     "下斜反向捲腹 Decline reverse crunch 12 下",
+     "下斜捲腹 Decline crunch 12 下",
+     "棒式 Plank 40 秒",
+     "臀橋 Glute bridge 15 下"
+    ]
+   }
   },
   {
    "date": "2026-12-26",
    "weekday": "週六",
    "kind": "str",
-   "type": "REVL 課程",
+   "type": "REVL 課程＋坡度健走",
    "km": 0,
    "pace": "",
    "treadmill": "",
-   "note": "REVL Sweat Team 9:00（依 Mindbody 預約）。不跑步。原定輕鬆跑 5 km 移到 12/27 週日。",
-   "week": "2026-12-21"
+   "note": "09:00 REVL Sweat Team（依 Mindbody 預約），不跑步。下午或晚間加做 30 分鐘坡度健走（跑步機 5.5 km/h、坡度 10%，心率 135 以下）。原定輕鬆跑移到 12/27 週日。",
+   "week": "2026-12-21",
+   "core": {
+    "title": "核心收尾 10 分鐘（重訓後）",
+    "rounds": "2 輪，動作間休息 30 秒",
+    "moves": [
+     "羅馬椅抬膝 Captain's chair knee raise 12 下",
+     "下斜反向捲腹 Decline reverse crunch 12 下",
+     "下斜捲腹 Decline crunch 12 下",
+     "棒式 Plank 40 秒",
+     "臀橋 Glute bridge 15 下"
+    ]
+   }
   },
   {
    "date": "2026-12-27",
    "weekday": "週日",
    "kind": "run",
-   "type": "輕鬆跑＋XYCO 飛輪",
-   "km": 5,
-   "pace": "7:20/km",
-   "treadmill": "8.2 km/h",
-   "note": "由 12/26 移來（12/26 已預約 REVL Sweat Team 9:00，當天不跑步）。早上先跑完 5 km，全程 7:20/km、心率盡量 ≤150；9:30 上 XYCO SPIN（Martin Road）Rhythm 50，Lloyd，座位 6（原 11:00 場次已取消改約 9:30），飛輪維持能說話的強度。週日早上空腹量體重、體脂、腰圍回報。",
+   "type": "穩態跑＋XYCO 飛輪",
+   "km": 6,
+   "pace": "7:00/km",
+   "treadmill": "8.6 km/h",
+   "note": "早上先跑完 6 km 穩態跑（前 4 km 7:00/km、跑步機 8.6 km/h；後 2 km 加速到 6:15/km、跑步機 9.6 km/h）。09:30 上 XYCO SPIN（Martin Road）Rhythm 50，Lloyd，座位 6，照課堂正常強度跟完。週日早上空腹量體重、體脂、腰圍回報。",
    "week": "2026-12-21"
   },
   {
    "date": "2026-12-28",
    "weekday": "週一",
    "kind": "str",
-   "type": "重訓",
+   "type": "上半身重訓＋坡度健走",
    "km": 0,
    "pace": "",
    "treadmill": "",
-   "note": "",
+   "note": "出發前一天加強版：上半身超級組重訓（胸、背、肩、手臂各 4 組、每組 12 下，組間休息 45 秒；不做大重量深蹲或硬舉避免下肢蓄水），重訓後接核心 10 分鐘，再加 30 分鐘坡度健走（跑步機 5.5 km/h、坡度 10%，心率 135 以下）。",
    "week": "2026-12-28",
    "core": {
     "title": "核心收尾 10 分鐘（重訓後）",
