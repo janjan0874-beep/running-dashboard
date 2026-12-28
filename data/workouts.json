@@ -1,17 +1,17 @@
 {
- "through": "2026-12-26",
+ "through": "2026-12-27",
  "first_workout": "2025-03-22",
  "run_detail_from": "2025-03-20",
  "run_week_from": "2025-03-24",
  "run_through": "2026-12-23",
- "workout_through": "2026-12-26",
+ "workout_through": "2026-12-27",
  "target_per_week": 2,
  "strength_types": [
   "Workout",
   "HIIT"
  ],
  "type_counts": {
-  "Workout": 250,
+  "Workout": 251,
   "HIIT": 1,
   "Swim": 2,
   "Stair-Stepper": 1,
@@ -3332,6 +3332,19 @@
    "cal": 345,
    "strength": true,
    "url": "https://www.strava.com/activities/21474755577"
+  },
+  {
+   "date": "2026-12-27",
+   "start": "09:32",
+   "name": "Morning Activity",
+   "type": "Workout",
+   "elapsed": "1:07:23",
+   "elapsed_sec": 4043,
+   "avg_hr": 130,
+   "max_hr": 164,
+   "cal": 473,
+   "strength": true,
+   "url": "https://www.strava.com/activities/21480965176"
   }
  ],
  "weekly": [
@@ -4625,17 +4638,17 @@
   },
   {
    "week": "2026-12-21",
-   "complete": false,
+   "complete": true,
    "run_sec": 2014,
-   "n": 4,
-   "n_workout": 4,
+   "n": 5,
+   "n_workout": 5,
    "n_hiit": 0,
-   "strength_sec": 15328,
+   "strength_sec": 19371,
    "other_n": 0,
    "other_sec": 0,
-   "cal": 1530,
-   "hr_sum": 500,
-   "hr_n": 4
+   "cal": 2003,
+   "hr_sum": 630,
+   "hr_n": 5
   }
  ],
  "monthly": [
@@ -4937,15 +4950,15 @@
    "month": "2026-12",
    "run_n": 7,
    "run_sec": 9039,
-   "n": 20,
-   "n_workout": 20,
+   "n": 21,
+   "n_workout": 21,
    "n_hiit": 0,
-   "strength_sec": 60431,
+   "strength_sec": 64474,
    "other_n": 0,
    "other_sec": 0,
-   "cal": 6391,
-   "hr_sum": 2503,
-   "hr_n": 20
+   "cal": 6864,
+   "hr_sum": 2633,
+   "hr_n": 21
   }
  ]
 }
