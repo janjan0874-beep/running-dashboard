@@ -1,9 +1,9 @@
 {
- "through": "2026-12-27",
+ "through": "2026-12-29",
  "first_workout": "2025-03-22",
  "run_detail_from": "2025-03-20",
  "run_week_from": "2025-03-24",
- "run_through": "2026-12-23",
+ "run_through": "2026-12-29",
  "workout_through": "2026-12-27",
  "target_per_week": 2,
  "strength_types": [
@@ -4649,6 +4649,20 @@
    "cal": 2003,
    "hr_sum": 630,
    "hr_n": 5
+  },
+  {
+   "week": "2026-12-28",
+   "complete": false,
+   "run_sec": 1502,
+   "n": 0,
+   "n_workout": 0,
+   "n_hiit": 0,
+   "strength_sec": 0,
+   "other_n": 0,
+   "other_sec": 0,
+   "cal": 0,
+   "hr_sum": 0,
+   "hr_n": 0
   }
  ],
  "monthly": [
@@ -4948,8 +4962,8 @@
   },
   {
    "month": "2026-12",
-   "run_n": 7,
-   "run_sec": 9039,
+   "run_n": 8,
+   "run_sec": 10541,
    "n": 21,
    "n_workout": 21,
    "n_hiit": 0,

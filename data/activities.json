@@ -1414,5 +1414,13 @@
   "pace": "6:30",
   "pace_sec": 390,
   "outlier": false
+ },
+ {
+  "date": "2026-12-29",
+  "km": 3.12,
+  "time": "0:25:02",
+  "pace": "8:00",
+  "pace_sec": 480,
+  "outlier": false
  }
 ]
