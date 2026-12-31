@@ -809,3 +809,9 @@
 - Gmail Mindbody：after:2026/12/21 只有 REVL Serangoon 帳號連結信，沒有新的預約信，也沒有取消信。12/27 沒有 REVL 預約。XYCO 12/27 09:30 Rhythm 50（Lloyd，座位 6）預約仍有效；取消的是 12/27 11:00 那堂。課表不改。
 - 本週 12/21（目標 12 km，不補量週）已跑 5.16 km、Workout 4 次。動態補量：無。今天 12/27 穩態跑 6 km。
 - test_tabs 390 700 本機與線上通過、無 JS 錯誤；已推送（bd153dd），線上 generated 2026-12-27、data_through 2026-12-23。
+
+## 2026-12-30 8:00 例行
+- Strava 瀏覽器確認：新增 12/29 10:09 Morning Run（跑步機）3.12 km、Moving 25:02、配速 8:00/km（21504393698），已加到 activities.csv。12/27 09:32 之後、12/28、12/30 沒有其他活動。12/29 沒有 Workout。
+- Gmail Mindbody：after:2026/12/27 只有 Absolute Boutique Fitness Studio 帳號連結信，沒有 REVL 預約信，也沒有取消信。ClassPass 12/29 提醒信：12/30 09:30（GMT+7）Absolute Boutique Fitness Studio（Amarin Studio）YOGA : Hot 90 (Sweat)，沒有取消信。課表 12/30 由熱瑜伽 Hot 60 改為實際預約的 Hot 90 09:30。
+- 本週 12/28 已跑 3.12 km、Workout 0 次。動態補量：無（週起 2026-12-28 不補量的週）。
+- test_tabs 390 700 本機與線上通過、無 JS 錯誤；已推送（0c7d934），線上 generated 2026-12-30、data_through 2026-12-29。
