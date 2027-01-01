@@ -1,17 +1,17 @@
 {
- "through": "2026-12-29",
+ "through": "2026-12-31",
  "first_workout": "2025-03-22",
  "run_detail_from": "2025-03-20",
  "run_week_from": "2025-03-24",
- "run_through": "2026-12-29",
- "workout_through": "2026-12-27",
+ "run_through": "2026-12-31",
+ "workout_through": "2026-12-31",
  "target_per_week": 2,
  "strength_types": [
   "Workout",
   "HIIT"
  ],
  "type_counts": {
-  "Workout": 251,
+  "Workout": 253,
   "HIIT": 1,
   "Swim": 2,
   "Stair-Stepper": 1,
@@ -3345,6 +3345,32 @@
    "cal": 473,
    "strength": true,
    "url": "https://www.strava.com/activities/21480965176"
+  },
+  {
+   "date": "2026-12-30",
+   "start": "10:38",
+   "name": "Morning Activity",
+   "type": "Workout",
+   "elapsed": "1:21:04",
+   "elapsed_sec": 4864,
+   "avg_hr": 112,
+   "max_hr": 150,
+   "cal": 306,
+   "strength": true,
+   "url": "https://www.strava.com/activities/21529211222"
+  },
+  {
+   "date": "2026-12-31",
+   "start": "10:32",
+   "name": "Morning Activity",
+   "type": "Workout",
+   "elapsed": "0:47:38",
+   "elapsed_sec": 2858,
+   "avg_hr": 109,
+   "max_hr": 134,
+   "cal": 156,
+   "strength": true,
+   "url": "https://www.strava.com/activities/21529420793"
   }
  ],
  "weekly": [
@@ -4653,16 +4679,16 @@
   {
    "week": "2026-12-28",
    "complete": false,
-   "run_sec": 1502,
-   "n": 0,
-   "n_workout": 0,
+   "run_sec": 2770,
+   "n": 2,
+   "n_workout": 2,
    "n_hiit": 0,
-   "strength_sec": 0,
+   "strength_sec": 7722,
    "other_n": 0,
    "other_sec": 0,
-   "cal": 0,
-   "hr_sum": 0,
-   "hr_n": 0
+   "cal": 462,
+   "hr_sum": 221,
+   "hr_n": 2
   }
  ],
  "monthly": [
@@ -4962,17 +4988,17 @@
   },
   {
    "month": "2026-12",
-   "run_n": 8,
-   "run_sec": 10541,
-   "n": 21,
-   "n_workout": 21,
+   "run_n": 9,
+   "run_sec": 11809,
+   "n": 23,
+   "n_workout": 23,
    "n_hiit": 0,
-   "strength_sec": 64474,
+   "strength_sec": 72196,
    "other_n": 0,
    "other_sec": 0,
-   "cal": 6864,
-   "hr_sum": 2633,
-   "hr_n": 21
+   "cal": 7326,
+   "hr_sum": 2854,
+   "hr_n": 23
   }
  ]
 }
