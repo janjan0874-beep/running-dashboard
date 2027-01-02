@@ -134,7 +134,7 @@
 | 2026-12-30 | 週三 | 熱瑜伽 Hot 90 | — | — | — | 09:30 Absolute Boutique Fitness Studio（Amarin Studio）YOGA : Hot 90 (Sweat)（依 ClassPass 預約）。不加重訓。 |
 | 2026-12-31 | 週四 | 輕鬆長跑 | 6 | 7:20/km | 8.2 km/h | 曼谷時間 8:00 開始，地點 The Quarter Silom 健身房跑步機，8.2 km/h（0% 坡度）。曼谷 PM2.5 偏高，不要去倫披尼公園跑。 |
 | 2027-01-01 | 週五 | 休息 | — | — | — | 元旦行程睡到中午，不排訓練。 |
-| 2027-01-02 | 週六 | 熱瑜伽 Hot 60 | — | — | — | 上午 Absolute Amarin 熱瑜伽 Hot 60。不跑步。 |
+| 2027-01-02 | 週六 | ENCORE LIFT | — | — | — | 10:05（曼谷時間）ENCORE - Sathorn，ENCORE LIFT (All Levels)（依 ClassPass 預約）。地點在 Sathorn 的 Phanjaphum Building 頂樓。不跑步。 |
 | 2027-01-03 | 週日 | 飯店健身房重訓 | — | — | — | 曼谷時間 8:00 於 The Quarter Silom by UHG 健身房重訓，12:00 退房前完成。若無羅馬椅或下斜椅，核心改在墊上做同樣次數。SQ719 21:15 起飛、1/4 00:45 抵新加坡。週日回報：體重、體脂、腰圍、疲勞度（1–5 分）。 |
 | 2027-01-04 | 週一 | 休息 | — | — | — | 完全休息。 |
 | 2027-01-05 | 週二 | 輕鬆跑 | 3 | 7:20/km | 8.2 km/h | 全程 7:20/km（跑步機 8.2 km/h），輕鬆可對話。 |
